@@ -84,6 +84,24 @@ h1{font-size:2.2rem}h2{font-size:1.6rem}
 .banco .mini{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;min-width:0;font-size:.72rem;box-sizing:border-box;box-shadow:none;animation:none}
 .banco .arte{font-size:1.4rem}.banco .vida{display:block;width:100%;height:6px;margin:0}
 .escolha{width:100%}.escolha .golpe{margin:8px 0 0;padding:7px 12px}
+input#meunome{font:600 1rem Barlow,sans-serif;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);width:14em;max-width:100%}
+.nm{white-space:nowrap}.nm i,.nm u{display:inline-block;font-style:normal;text-decoration:none;white-space:pre;animation-delay:calc(var(--i)*-.14s)!important}
+[class*="c-"].nm u{text-shadow:0 0 1px #000,0 1px 1px rgba(0,0,0,.55)}
+.c-arco u{animation:n-arco 2s linear infinite}@keyframes n-arco{0%,100%{color:#ff3b3b}17%{color:#ff9a1a}34%{color:#ffd800}50%{color:#2ecc55}67%{color:#2f8bff}84%{color:#b84dff}}
+.c-fogo u{animation:n-fogo .9s ease-in-out infinite alternate}@keyframes n-fogo{from{color:#ff2a00;text-shadow:0 0 4px #ff6a00}to{color:#ffc400;text-shadow:0 -3px 8px #ff3b00}}
+.c-gelo u{animation:n-gelo 1.6s ease-in-out infinite alternate}@keyframes n-gelo{from{color:#3fa9ff}to{color:#dff6ff;text-shadow:0 0 1px #0b4a80,0 0 9px #7fdcff}}
+.c-ouro u{animation:n-ouro 1.8s linear infinite}@keyframes n-ouro{0%,70%,100%{color:#c8930a}82%{color:#fff3b0;text-shadow:0 0 1px #6b4a00,0 0 10px #ffd23d}}
+.c-neon u{animation:n-neon 2.4s infinite}@keyframes n-neon{0%,45%,55%,100%{color:#ff3df0;text-shadow:0 0 4px #ff3df0,0 0 12px #ff3df0}50%{color:#35d6ff;text-shadow:0 0 4px #35d6ff,0 0 12px #35d6ff}}
+.c-venom u{animation:n-venom 1.4s ease-in-out infinite alternate}@keyframes n-venom{from{color:#15101a;text-shadow:0 0 3px #9b4dff,0 0 7px #9b4dff}to{color:#4a1f7a;text-shadow:0 0 2px #fff,0 0 10px #15101a}}
+.c-cosmico u{animation:n-cosmico 3s linear infinite}@keyframes n-cosmico{0%,100%{color:#6b3dff;text-shadow:0 0 6px #35d6ff}50%{color:#35d6ff;text-shadow:0 0 1px #000,0 0 10px #b84dff}}
+.c-sangue u{animation:n-sangue 1.2s ease-in-out infinite}@keyframes n-sangue{0%,100%{color:#8a0010}20%{color:#ff1f2f;text-shadow:0 0 8px #ff1f2f}}
+.m-onda i{animation:n-onda 1.2s ease-in-out infinite}@keyframes n-onda{0%,60%,100%{transform:none}30%{transform:translateY(-.28em)}}
+.m-pula i{animation:n-pula 1s infinite}@keyframes n-pula{0%,55%,100%{transform:none}25%{transform:translateY(-.35em) scale(1.08)}}
+.m-treme i{animation:n-treme .18s linear infinite}@keyframes n-treme{25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
+.m-gira i{animation:n-gira 2.4s ease-in-out infinite}@keyframes n-gira{0%,70%{transform:none}100%{transform:rotateY(360deg)}}
+.m-glitch i{animation:n-glitch 1.6s steps(1) infinite}@keyframes n-glitch{0%,100%{transform:none;filter:none}8%{transform:translateX(-2px) skewX(14deg);filter:drop-shadow(3px 0 #ff003c) drop-shadow(-3px 0 #00e5ff)}16%{transform:translateX(2px);filter:drop-shadow(-2px 0 #ff003c)}24%{transform:none;filter:none}}
+.m-pisca i{animation:n-pisca 1.1s ease-in-out infinite}@keyframes n-pisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.nm i,.nm u{animation:none!important}}
 input#codigo{font:700 1.4rem Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;width:9em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 .codigo{font:3rem Anton,Impact,sans-serif;letter-spacing:.25em;margin:4px 0}.link{overflow-wrap:anywhere;user-select:all}
 /* Pantera Negra: vibranium, colar de garras e marcas */
@@ -437,7 +455,7 @@ const RAR_VAR={"Loki Antigo":"lend","Velho Logan":"epico","Capitã Carter":"epic
 const TEMAS={"Loki Antigo":"antigo","Velho Logan":"logan","Capitã Carter":"carter","Doutor Estranho Supremo":"supremo","Thor Sapo":"sapo"};
 const SIMBOLO={"Loki Antigo":"👑","Velho Logan":"🥃","Capitã Carter":"🛡","Doutor Estranho Supremo":"👁","Thor Sapo":"🐸"};
 const POOL=HEROIS.filter(h=>!h.var);
-const talvezVariante=h=>VARIANTES[h.n]&&Math.random()<.35?HEROIS.find(x=>x.n===VARIANTES[h.n]):h;
+const talvezVariante=h=>VARIANTES[h.n]&&Math.random()<.2?HEROIS.find(x=>x.n===VARIANTES[h.n]):h;
 /* bônus contra um herói vale também para a variante dele */
 const bonusAlvo=(k,d)=>k[3][d.n]||k[3][d.var]||0;
 const raridade=h=>RAR_VAR[h.n]||(LENDARIOS[h.n]?"lend":EPICOS.includes(h.n)?"epico":COMUNS.includes(h.n)?"comum":"raro");
@@ -503,13 +521,35 @@ let G,timer;
 const app=document.getElementById("app");
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const base=h=>h.s.reduce((a,b)=>a+b)/6*10;
-const nome=i=>G.bot?["Você","Claude (bot)"][i]:NET?["Anfitrião","Convidado"][i]:["Jogador 1","Jogador 2"][i];
+/* o nome vai para o HTML e vem também do outro jogador: sem caracteres de marcação */
+const limpo=s=>String(s||"").replace(/[&"'`]/g,"").slice(0,48);
+const CORES_NOME={rainbow:"arco",arcoiris:"arco",fogo:"fogo",gelo:"gelo",ouro:"ouro",neon:"neon",venom:"venom",cosmico:"cosmico",sangue:"sangue"};
+const MOVE_NOME={onda:"onda",treme:"treme",pula:"pula",gira:"gira",glitch:"glitch",pisca:"pisca"};
+const ICONE_NOME={coroa:"👑",caveira:"💀",estrela:"⭐",raio:"⚡",coracao:"❤️",aranha:"🕷️"};
+/* devolve o nome pronto para a tela; só sai texto sem marcação e classes da lista */
+function enfeitar(cru){
+ const cods=[...String(cru||"").matchAll(/<([^<>]*)>/g)].map(m=>m[1].trim().toLowerCase().normalize("NFD").replace(/[^a-z]/g,""));
+ const texto=limpo(cru).replace(/<[^<>]*>?/g,"").replace(/>/g,"").trim().slice(0,14);
+ if(!texto)return "";
+ const de=t=>cods.map(c=>Object.hasOwn(t,c)?t[c]:"").filter(Boolean),cor=de(CORES_NOME)[0],mov=de(MOVE_NOME)[0],ic=de(ICONE_NOME)[0]||"";
+ if(!cor&&!mov)return ic+texto;
+ const letras=Array.from(texto).map((l,i)=>`<i style="--i:${i}"><u>${l}</u></i>`).join("");
+ return `${ic}<span class="nm ${cor?"c-"+cor:""} ${mov?"m-"+mov:""}" role="img" aria-label="${texto}">${letras}</span>`;
+}
+let MEU_NOME="";try{MEU_NOME=limpo(localStorage.getItem("leilao-nome"))}catch{}
+const campoNome=()=>`<p><label for="meunome"><b>Seu nome</b></label><br><input id="meunome" maxlength="48" autocomplete="nickname" placeholder="como quer aparecer" value="${MEU_NOME}"></p>`;
+function nome(i){
+ if(NET)return enfeitar((NET.host?[MEU_NOME,NET.rival]:G.nomes||[])[i])||["Anfitrião","Convidado"][i];
+ if(G.bot)return i?"Claude (bot)":enfeitar(MEU_NOME)||"Você";
+ return !i&&enfeitar(MEU_NOME)||`Jogador ${i+1}`;
+}
 
 function menu(){
  fundo("");document.getElementById("info")?.remove();
  document.querySelector("main")?.classList.remove("simples");
  clearTimeout(timer);sair();
  app.innerHTML=`<div class="card" style="width:100%"><h2>Como vai jogar?</h2>
+ ${campoNome()}
  <p>Depois do leilão vem a batalha em turnos: cada ataque é uma das 3 habilidades, sorteada. Quem vence o duelo continua com a vida que sobrou. A <b>arena</b> é sorteada.</p>
  ${seletor()}<p><b>Jogar</b></p><div class="row"><button class="go" data-a="bot">Contra o bot</button><button data-a="duo">2 no mesmo aparelho</button><button data-a="online">Jogar online</button><button data-a="galeria">Galeria</button><button data-a="fotos">Imagens das cartas</button></div></div>
  <div class="card" style="width:100%;border-style:dashed"><h3>Modo de teste</h3><p class="mut">Contra o bot e sem leilão: 10 heróis sorteados, 5 para cada. Usa as regras e a batalha escolhidas acima.</p><button data-a="teste">Testar</button></div>`;
@@ -2188,7 +2228,7 @@ app.addEventListener("change",e=>{
 let NET=null,MODO="auto",REGRAS="avancado",EVOLUI="sim";
 const grupo=(titulo,acao,atual,ops)=>`<p><b>${titulo}</b></p><div class="row">${ops.map(([v,t])=>`<button data-a="${acao}" data-v="${v}" class="${atual===v?"go":""}" aria-pressed="${atual===v}">${t}</button>`).join("")}</div>`;
 const seletor=()=>grupo("Regras","regras",REGRAS,[["simples","Simples"],["avancado","Avançado"]])+'<p class="mut">Avançado tem tipos e efeitos extras; por turnos, também energia e troca.</p>'+grupo("Batalha","modo",MODO,[["auto","Automática"],["turno","Por turnos"]])+'<p class="mut">Por turnos: os dois escolhem ao mesmo tempo. Age primeiro quem tiver prioridade; sem ela, o mais rápido.</p>'+grupo("Evoluções","evolui",EVOLUI,[["sim","Ligadas"],["nao","Desligadas"]])+'<p class="mut">Só na batalha por turnos. Uma evolução por time.</p>';
-const PREFIXO="leilao-herois-",VERSAO=27;
+const PREFIXO="leilao-herois-",VERSAO=30;
 const EU=()=>NET.host?0:1;
 const carregarPeer=()=>new Promise((ok,erro)=>{if(window.Peer)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";s.onload=ok;s.onerror=erro;document.head.append(s)});
 function sair(){const n=NET;NET=null;try{n?.peer?.destroy()}catch{}}
@@ -2196,6 +2236,7 @@ function telaOnline(aviso){
  clearTimeout(timer);sair();
  const sala=(location.hash.match(/^#sala-([A-Za-z0-9]{5})$/)||[])[1]||"";
  app.innerHTML=`<div class="card" style="width:100%"><h2>Jogar online</h2>${aviso?`<p role="alert"><b>${aviso}</b></p>`:""}
+ ${campoNome()}
  <p>Um cria a sala e manda o convite. O outro entra com o código.</p>
  <p class="mut">Funciona no site publicado (arquivo index.html). Dentro da prévia do Claude a conexão é bloqueada.</p>
  ${seletor()}<p class="mut">Quem cria a sala define o tipo.</p><div class="row"><button class="go" data-a="criar">Criar sala</button></div>
@@ -2216,7 +2257,7 @@ async function conectar(codigo){
  const falhou=m=>{if(NET===meu)telaOnline(m)};
  const prazo=setTimeout(()=>{if(!meu.conn?.open&&(!host||!meu.aberto))falhou("A conexão demorou demais. Confira o código, ou tente outra rede.")},20000);
  const ligar=c=>{meu.conn=c;
-  c.on("open",()=>{clearTimeout(prazo);if(host){c.send(JSON.stringify({t:"ola",v:VERSAO}));novo(false)}else espera("Conectado!","<p>Começando…</p>")});
+  c.on("open",()=>{clearTimeout(prazo);if(host){c.send(JSON.stringify({t:"ola",v:VERSAO}));novo(false)}else{c.send(JSON.stringify({t:"nome",n:MEU_NOME}));espera("Conectado!","<p>Começando…</p>")}});
   c.on("data",d=>{if(NET===meu)receber(JSON.parse(d))});
   c.on("close",()=>falhou("A conexão com o outro jogador caiu."));
  };
@@ -2233,7 +2274,7 @@ const H=n=>HEROIS.find(h=>h.n===n),nomes=l=>l.map(h=>h.n);
 function sincronizar(){
  if(!NET?.host||!NET.conn?.open)return;
  if(G.fase==="luta"){if(G.enviada)return;G.enviada=true}else G.enviada=false;
- const e={...G,motor:undefined,fila:nomes(G.fila),time:G.time.map(nomes),arena:G.arena?.n,ev:G.ev?.map(x=>({...x,h:nomes(x.h)}))};
+ const e={...G,motor:undefined,nomes:[MEU_NOME,NET.rival],fila:nomes(G.fila),time:G.time.map(nomes),arena:G.arena?.n,ev:G.ev?.map(x=>({...x,h:nomes(x.h)}))};
  NET.conn.send(JSON.stringify({t:"estado",G:e}));
 }
 function receber(m){
@@ -2247,6 +2288,7 @@ function receber(m){
   G={...e,fila:e.fila.map(H),time:e.time.map(t=>t.map(H)),arena:ARENAS.find(a=>a.n===e.arena),ev:e.ev?.map(x=>({...x,h:x.h.map(H)}))};
   if(G.fase==="luta"){G.k=1;G.auto=true;render();document.querySelector(".palco")?.scrollIntoView()}else render();
  }else if(m.t==="acao")acao(1,m.a,m.v);
+ else if(m.t==="nome"){NET.rival=limpo(m.n);if(G){G.enviada=false;render()}}
 }
 /* toda jogada online passa por aqui, no anfitrião, que confere se é válida */
 function acao(p,a,v){
@@ -2330,6 +2372,16 @@ function focarLote(){
  const c=app.querySelector(".tcg")?.closest(".card");if(!c)return;
  scrollTo(0,c.getBoundingClientRect().top+scrollY-(app.querySelector(".placar.fixo")?.offsetHeight||0)-8);
 }
+app.addEventListener("input",e=>{
+ if(e.target.id!=="meunome")return;
+ MEU_NOME=limpo(e.target.value);try{localStorage.setItem("leilao-nome",MEU_NOME)}catch{}
+});
+/* quem entra numa sala precisa de nome; o código digitado continua na tela */
+function pedirNome(){
+ const campo=document.getElementById("meunome");
+ if(!document.getElementById("faltanome"))campo.parentElement.insertAdjacentHTML("beforeend",'<b id="faltanome" role="alert" style="display:block;color:#d64545">Digite seu nome para entrar.</b>');
+ campo.focus();campo.scrollIntoView({block:"center"});
+}
 app.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  const {a,v,p}=b.dataset;
@@ -2347,6 +2399,7 @@ app.addEventListener("click",e=>{
  if(a==="demo")return demo(v);
  if(a==="online")return telaOnline();
  if(a==="criar")return conectar();
+ if(a==="entrar"&&!enfeitar(MEU_NOME))return pedirNome();
  if(a==="entrar"){const c=document.getElementById("codigo").value.trim().toUpperCase();return c.length===5?conectar(c):telaOnline("O código tem 5 caracteres.")}
  if(a==="copiar"){navigator.clipboard?.writeText(v).then(()=>b.textContent="Copiado").catch(()=>b.textContent="Copie o link acima");return}
  if(a==="revanche"){if(NET?.host)novo(false);return}
