@@ -1,0 +1,32 @@
+LEILÃO DE HERÓIS: como o projeto está organizado
+
+index.html              a página; só carrega o resto
+imagens/                uma imagem por herói (trocar o arquivo troca a carta)
+
+css/
+  base.css              cores, layout e nomes
+  molduras.css          molduras de raridade e dos lendários
+  batalha.css           avisos, ataques, dano e simulador
+  variantes.css         molduras das variantes antigas
+  variantes-novas.css   molduras das variantes novas e a transformação
+  evolucoes.css         molduras das evoluções
+  controles.css         botões, fundo, status, resumo e listas
+
+js/
+  dados.js              heróis, habilidades e passivas
+  raridades.js          raridades, variantes, arenas e sinergias
+  leilao.js             nome do jogador, menu, leilão e bot do leilão
+  batalha.js            regras e motores da batalha
+  tela-batalha.js       tela da luta
+  variantes.js          variantes novas (regras, animações e enfeites)
+  evolucoes.js          dados e regras das evoluções
+  efeitos.js            qual animação e cor cada ataque usa
+  animacoes.js          desenho das animações
+  efeitos-evolucoes.js  animações das evoluções
+  letreiro.js, sons.js, fundos.js, status-resumo.js, cartas.js
+  galeria.js            galeria e simulador
+  online.js             opções e jogo online
+  tela.js               telas do leilão e da ordem, e os cliques
+  imagens.js            lista nome -> arquivo de imagem
+
+A ordem dos <link> e <script> no index.html importa: não trocar.
