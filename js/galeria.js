@@ -1,8 +1,11 @@
 const ORDEM=["mitico","lend","epico","raro","comum"];
+/* seções da galeria: começam fechadas; as que você abrir continuam abertas ao voltar de uma carta */
+const ABERTAS=new Set();
+app.addEventListener("toggle",e=>{const s=e.target.dataset?.sec;if(s)ABERTAS[e.target.open?"add":"delete"](s)},true);
 function telaGaleria(){
  fundo("");
  clearTimeout(timer);
- app.innerHTML=`<button data-a="menu">Voltar</button>`+["evo",...ORDEM].map(r=>{const l=HEROIS.filter(h=>r==="evo"?h.evo:!h.evo&&raridade(h)===r);return`<h2 style="width:100%">${r==="evo"?"Evoluções":RARIDADES[r].n} (${l.length})</h2><div class="gal">${l.map(h=>`<button class="tcg ${moldura(h)}" style="--c:${cor(h)}" data-a="ver" data-v="${HEROIS.indexOf(h)}">${enfeite(h)}<b>${h.n}${heroiNovo(h)}</b><span>${chip(tipoDe(h.n))}</span>${arte(h)}${seloVar(h)}</button>`).join("")}</div>`}).join("");
+ app.innerHTML=`<button data-a="menu">Voltar</button>`+["evo",...ORDEM].map(r=>{const l=HEROIS.filter(h=>r==="evo"?h.evo:!h.evo&&raridade(h)===r);return`<details class="secao" data-sec="${r}" ${ABERTAS.has(r)?"open":""}><summary><h2>${r==="evo"?"Evoluções":RARIDADES[r].n} (${l.length})</h2></summary><div class="gal">${l.map(h=>`<button class="tcg ${moldura(h)}" style="--c:${cor(h)}" data-a="ver" data-v="${HEROIS.indexOf(h)}">${enfeite(h)}<b>${h.n}${heroiNovo(h)}</b><span>${chip(tipoDe(h.n))}</span>${arte(h)}${seloVar(h)}</button>`).join("")}</div></details>`}).join("");
 }
 /* Simulador: o que dá para variar ao testar uma carta */
 const BONECO={n:"Alvo de treino",s:[5,5,5,5,5,5]};
