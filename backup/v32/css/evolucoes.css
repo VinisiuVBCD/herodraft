@@ -1,0 +1,28 @@
+:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* Evoluções: borda que gira, faixa própria e brilho */
+@property --giro{syntax:"<angle>";initial-value:0deg;inherits:false}
+.f-aranha,.f-negra,.f-rei,.f-manopla,.f-digno{border:8px solid transparent!important;border-radius:14px!important;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--giro),var(--e1),var(--e2),var(--e3),var(--e1),var(--e2),var(--e3),var(--e1)) border-box!important;box-shadow:0 0 10px #fff,0 0 28px var(--e1),0 0 46px var(--e2);animation:giro 3.5s linear infinite}
+@keyframes giro{to{--giro:360deg}}
+.f-aranha{--e1:#e62429;--e2:#ffc93d;--e3:#6b0a0d}.f-negra{--e1:#ff2a4d;--e2:#ff9a1a;--e3:#14000a}.f-rei{--e1:#ffd23d;--e2:#3fa9ff;--e3:#fff6c8}.f-manopla{--e1:#b84dff;--e2:#ffd23d;--e3:#37d67a}.f-digno{--e1:#cfe3ff;--e2:#c0392b;--e3:#2454b8}
+.enfeite .ev{left:50%;transform:translateX(-50%);white-space:nowrap;font:.65rem Anton,Impact,sans-serif;letter-spacing:.14em;padding:0 8px;border-radius:4px;background:#12071c;color:#fff;border:1px solid var(--e2);top:-8px}
+.enfeite .ev.baixo{top:auto;bottom:-8px}
+.enfeite .fa{font:700 1.5rem serif;color:var(--e2);text-shadow:0 0 10px var(--e1);animation:pisca 2.4s infinite}
+.enfeite .fa.e{left:-6px;top:45%}.enfeite .fa.d{right:-6px;top:45%;animation-delay:1.1s}
+.arte img.provisoria{filter:saturate(1.6) contrast(1.15) drop-shadow(0 0 6px #fff)}
+.arte.prov-negra img{filter:sepia(.6) hue-rotate(-40deg) saturate(2.6) contrast(1.15) brightness(.85)}
+@media (prefers-reduced-motion:reduce){.f-aranha,.f-negra,.f-rei,.f-manopla,.f-digno,.enfeite .fa{animation:none}}
+/* molduras ornamentadas das evoluções (ficam por cima das bordas que giram) */
+.f-aranha,.f-negra,.f-rei,.f-manopla,.f-digno{outline:2px solid var(--e2);outline-offset:3px}
+.enfeite svg{position:absolute;overflow:visible;filter:drop-shadow(0 0 3px var(--e1)) drop-shadow(0 1px 1px #000a)}
+.enfeite .canto{width:34%;aspect-ratio:1;left:-6px;top:-6px}
+.enfeite .canto.b{left:auto;right:-6px;transform:scaleX(-1)}
+.enfeite .canto.c{top:auto;bottom:-6px;transform:scaleY(-1)}
+.enfeite .canto.d{left:auto;top:auto;right:-6px;bottom:-6px;transform:scale(-1)}
+.enfeite .brasao{width:66%;left:17%;top:-19px}
+.enfeite .lado{width:11%;top:32%;left:-9px}.enfeite .lado.d{left:auto;right:-9px;transform:scaleX(-1)}
+.enfeite .ev{z-index:1;top:6px;border-width:2px;box-shadow:0 0 8px var(--e1)}.enfeite .ev.baixo{top:auto;bottom:-9px}
+.tcg[class*="f-"]:is(.f-aranha,.f-negra,.f-rei,.f-manopla,.f-digno){margin-top:16px;padding-top:20px}
+.quadro:is(.f-aranha,.f-negra,.f-rei,.f-manopla,.f-digno){margin-top:18px}
+/* golpes épicos: nome e dano por cima do efeito */
+.letreiro.topo-fx{position:fixed;left:8px;right:8px;z-index:22}
+.dano.epico{z-index:23;font-size:4rem;-webkit-text-stroke-width:8px;filter:drop-shadow(0 0 10px #000);animation:dano-epico 1.8s forwards}
+@keyframes dano-epico{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4)}12%,75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-120%)}}

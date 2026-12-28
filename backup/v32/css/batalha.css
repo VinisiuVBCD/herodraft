@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion:reduce){.m-epico,.mandala,.joia,.raio,.unhas{animation:none}}.selo{position:absolute;inset:6px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:rgba(10,30,60,.72);color:#bfefff;font:1.4rem Anton,Impact,sans-serif;border:3px solid #7fdcff}
+.selo small{font:600 .8rem Barlow,sans-serif}
+.travado{filter:saturate(.4) brightness(1.1)}
+.linha{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.linha .arte{width:56px;flex:none;font-size:1.2rem}
+.linha label{min-width:0;flex:1}.linha input{display:block;max-width:100%}
+.palco{width:100%;height:104px;display:flex;align-items:center;justify-content:center}
+.letreiro{pointer-events:none;text-align:center;text-transform:uppercase;font:clamp(1.8rem,8vw,3rem)/1.05 Anton,Impact,sans-serif;color:var(--c);-webkit-text-stroke:6px #12142a;paint-order:stroke fill;animation:nome 1.5s both}
+.letreiro.basico{font-size:1.15rem;color:#fff;-webkit-text-stroke-width:4px;text-transform:none}
+.letreiro.epico{font-size:clamp(2.2rem,11vw,4rem);filter:drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 30px var(--c));animation-name:epico}
+@keyframes nome{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.08)}25%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes epico{0%{opacity:0;transform:scale(3) rotate(-12deg)}14%{opacity:1;transform:scale(.9) rotate(-4deg)}20%{transform:scale(1.15) rotate(-4deg)}28%,82%{opacity:1;transform:rotate(-4deg)}100%{opacity:0;transform:scale(1.3) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.letreiro{animation:none!important}}
+.agora{min-height:4.5em}
+canvas.fx{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:20}
+.dano{position:fixed;z-index:21;pointer-events:none;font:2.4rem Anton,Impact,sans-serif;color:#fff;-webkit-text-stroke:5px #171a33;paint-order:stroke fill;transform:translate(-50%,-50%);animation:sobe 1.4s forwards}
+.dano{white-space:nowrap}.dano .mais{color:#4ade80}.dano .menos{color:#ff5a5a}
+.sim label{display:block;margin:6px 0}select.troca{font:600 .95rem Barlow,sans-serif;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--fg);flex:1;min-width:0}
+.sim select{font:600 1rem Barlow,sans-serif;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}.sim input{width:1.1rem;height:1.1rem;vertical-align:-3px;margin-right:6px}
