@@ -65,8 +65,8 @@ const EXTRA={
 "Olhar de penitência":"soma metade do dano que o rival acabou de causar",
 "Rasante alado":"50% de chance: o rival fica enfraquecido",
 "Liberação de vibranium":"soma toda a energia guardada nas asas",
-"Garras do abismo":"recupera vida igual a um terço do dano",
-"Simbionte parasita":"drena 7 de vida nas 3 próximas vezes do rival, mesmo que ele saia e volte",
+"Garras do abismo":"25% de chance: o rival fica enfraquecido",
+"Simbionte parasita":"enfraquece o rival e drena 7 de vida nas 3 próximas vezes dele, mesmo que saia e volte",
 "Arremesso de guaxinim":"50% de chance: o rival fica enfraquecido",
 "Nós somos Groot":"50% de chance: o rival perde a vez",
 "Moto do inferno":"50% de chance: o rival pega fogo",
@@ -211,7 +211,8 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
      ferir(d,dano);rival.recebido=dano;
      if(dano&&h[d].n===SAM&&pas(h[d])==="Falcão")rival.guardado=Math.min(40,(rival.guardado||0)+Math.round(dano/2));
      if(k[0]===LIBERA&&!r.errou)eu.guardado=0;
-     if(k[0]===PARASITA&&!r.errou){rival.parasita=3;r.notas.push("o simbionte grudou")}
+     if(k[0]===PARASITA&&!r.errou){rival.parasita=3;rival.fraco=true;r.notas.push("o simbionte grudou e enfraqueceu o rival")}
+     if(k[0]==="Garras do abismo"&&!r.errou&&Math.random()<.25){rival.fraco=true;r.notas.push("o rival ficou enfraquecido")}
      if(!r.errou){
       const n=k[0];
       const drenou=DRENA[n]&&energia&&Math.random()<.5;
@@ -219,7 +220,7 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
       if(n==="Feitiço sombrio")rival.maldicao=2;
       if((n==="Soldado veterano"||n==="Relâmpago digno"||(n==="Roubo de tecnologia"&&drenou))&&energia){energia(a,1);r.notas.push("+1 de energia")}
       if(n==="Arremesso de escudo"&&Math.random()<.5){eu.escudo=true;r.notas.push("o escudo voltou")}
-      const div={"Runa devoradora":3,"Mordida":3,"Empatia":2,"Restaurar matéria":2,"Devorar estrela":2,"Garras do abismo":3}[n];
+      const div={"Runa devoradora":3,"Mordida":3,"Empatia":2,"Restaurar matéria":2,"Devorar estrela":2}[n];
       if(div){const c=Math.min(vidaMax(h[a])-hp[a],Math.round(dano/div));if(c>0){hp[a]+=c;r.notas.push(`+${c} de vida`)}}
       if(n==="Encolher e socar"||n==="Salto mortal"||["Corrida em círculos"].includes(n))eu.esquiva=true;
      }
@@ -254,7 +255,7 @@ function posTurno(h,hp,est,a,voltou,foto){
    /* queimadura no fim do turno de quem está queimando */
    if(hp[a]&&hp[d]&&eu.fogo){eu.fogo--;ferir(a,8);foto(`🔥 <b>${h[a].n}</b> sofre <b>8 de dano</b> da queimadura.`,{golpe:"Queimadura",de:d,dano:8})}
    if(hp[a]&&hp[d]&&eu.maldicao){eu.maldicao--;ferir(a,4);foto(`🟢 <b>${h[a].n}</b> sofre <b>4 de dano</b> da maldição.`,{golpe:"Maldição",de:d,dano:4})}
-   if(hp[a]&&hp[d]&&eu.parasita){eu.parasita--;const n=Math.min(7,hp[a]);ferir(a,n);if(h[d].n===REI_PRETO)hp[d]=Math.min(vidaMax(h[d]),hp[d]+n);
+   if(hp[a]&&hp[d]&&eu.parasita){eu.parasita--;const n=Math.min(7,hp[a]);ferir(a,n);
     foto(`🕷 O simbionte drena <b>${n} de vida</b> de <b>${h[a].n}</b>.`,{golpe:"Drenagem",de:d,dano:n})}
    for(const x of[0,1])if(!hp[x]&&pas(h[x])==="Doutor Estranho"&&!voltou.has(x)){
     voltou.add(x);hp[x]=25;

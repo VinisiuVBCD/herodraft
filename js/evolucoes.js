@@ -31,7 +31,7 @@ const EVOLUCOES={
  "Homem de Ferro":{n:"Homem de Ferro das Joias",tema:"joias",nova:1,s:[9,7,8,10,6,10],quando:"encarar o Thanos com menos de 50% de vida",pronto:c=>c.rival==="Thanos"&&c.hp<c.max*.5,golpes:null,
   extra:[JOIAS,0,"uma vez: 70% de chance de nocautear o rival na hora. O Tony cai junto, acertando ou não",{}]},
  "Venom":{n:REI_PRETO,tema:"preto",nova:1,s:[10,7,9,6,8,9],quando:"encarar um grandão (Hulk, Thanos, Thor, Rhino, Homem-Areia ou Ossos Cruzados)",pronto:c=>GRANDES.includes(c.rival),golpes:[
-  ["Garras do abismo",9,"rasga e devora um pouco da vida do rival",{},0,0,"abismo","#c9c9ff"],
+  ["Garras do abismo",9,"garras de simbionte que às vezes enfraquecem",{},0,0,"abismo","#c9c9ff"],
   [PARASITA,8,"gruda um simbionte no rival, que drena a vida dele",{},3,6,"parasita","#8b5cff"],
   ["Exército de Klyntar",16,"a escuridão viva engole o campo inteiro",{"Thor":8,"Hulk":8},5,0,"klyntar","#d8d8ff"]]},
  "Rocket":{n:"Rocket e Groot",tema:"groot",rar:"epico",nova:1,piso:1,s:[8,3,10,5,7,6],quando:"Rocket chega a 50% de vida e sobrevive mais 3 rodadas em campo",pronto:c=>c.groot===0,golpes:[
