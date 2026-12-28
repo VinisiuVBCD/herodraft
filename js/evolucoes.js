@@ -25,7 +25,7 @@ const EVOLUCOES={
   ["Avante, Vingadores",15,"o golpe final: +4 de dano por aliado caído",{"Thanos":8},5,0,"avante","#ffe9a0"]]},
  "Falcão":{n:SAM,tema:"sam",rar:"epico",nova:1,s:[7,8,7,8,9,6],quando:"o Capitão América ou a Capitã Carter do seu time cair",pronto:c=>c.capCaiu,
   passiva:["Asas de vibranium","guarda metade do dano dos golpes que recebe (até 40) para soltar na Liberação de vibranium"],golpes:[
-  ["Escudo ricochete",9,"o escudo quica e volta para a mão",{},0,0,"ricochete","#cfe3ff"],
+  ["Escudo ricochete",9,"o escudo quica e volta para a mão",{},0,0,"escudosam","#cfe3ff"],
   ["Rasante alado",11,"corta o rival com as asas e às vezes enfraquece",{"Abutre":8},3,5,"rasante","#ff5a5a"],
   [LIBERA,13,"as asas soltam de uma vez toda a energia guardada",{},5,0,"liberacao","#b06bff"]]},
  "Homem de Ferro":{n:"Homem de Ferro das Joias",tema:"joias",nova:1,s:[9,7,8,10,6,10],quando:"encarar o Thanos com menos de 50% de vida",pronto:c=>c.rival==="Thanos"&&c.hp<c.max*.5,golpes:null,
@@ -41,7 +41,7 @@ const EVOLUCOES={
  "Motoqueiro Fantasma":{n:"Espírito da Vingança",tema:"vinganca",nova:1,s:[10,7,9,5,7,10],quando:"ser o último vivo do time",pronto:c=>c.ultimo,golpes:[
   ["Correntes da condenação",9,"correntes em chamas cercam o rival",{},0,0,"condenacao","#ff8a2a"],
   ["Moto do inferno",11,"atropela deixando fogo e às vezes queima",{},3,5,"motoinferno","#ff5a1a"],
-  [OLHAR,13,"+10 de dano por cada nocaute que o rival já fez",{},5,0,"olhar","#ffd23d"]]},
+  [OLHAR,13,"+10 de dano por cada nocaute que o rival já fez",{},5,0,"olharvinganca","#ffd23d"]]},
 };
 const EVO_DE={},EVO_NOMES=[];
 for(const [base,e] of Object.entries(EVOLUCOES)){

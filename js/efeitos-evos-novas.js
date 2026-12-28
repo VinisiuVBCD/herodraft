@@ -32,7 +32,7 @@ const elos=(x,a,b,u,cor)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),g=Math.atan2(
 const caveira=(x,p,r,cor)=>{bola(x,p,r,cor);x.fillStyle=cor;x.fillRect(p[0]-r*.55,p[1]+r*.6,r*1.1,r*.65);bola(x,[p[0]-r*.38,p[1]+r*.05],r*.27,"#1a0500");bola(x,[p[0]+r*.38,p[1]+r*.05],r*.27,"#1a0500");poli(x,[[p[0],p[1]+r*.35],[p[0]-r*.13,p[1]+r*.65],[p[0]+r*.13,p[1]+r*.65]],"#1a0500");x.fillStyle="#1a0500";for(let i=-1;i<=1;i++)x.fillRect(p[0]+i*r*.3-1,p[1]+r*.85,3,r*.4)};
 Object.assign(NOVOS,{
  /* escudo vai num arco por cima, acerta e volta por baixo */
- ricochete({x,t,A,B,alt,circ,estouro}){
+ escudosam({x,t,A,B,alt,circ,estouro}){
   const ida=t<.45,u=ida?t/.45:(t-.45)/.55,p=vai(ida?A:B,ida?B:A,u);p[1]+=(ida?-1:1)*Math.sin(u*3.14)*alt*.45;
   for(let i=4;i>0;i--){const v=Math.max(0,u-i*.06),q=vai(ida?A:B,ida?B:A,v);q[1]+=(ida?-1:1)*Math.sin(v*3.14)*alt*.45;x.globalAlpha=.5-i*.1;bola(x,q,26,"#cfe3ff")}
   x.globalAlpha=1;escudo(x,p,32,t*50);if(t>.45&&t<.75){x.strokeStyle="#fff";x.lineWidth=5;x.fillStyle="#fff";estouro(B,20+(t-.45)*160);circ(B,(t-.45)*420)}},
@@ -123,7 +123,7 @@ Object.assign(NOVOS,{
    poli(x,[[p[0]-38,p[1]+20],[p[0]-12,p[1]-8],[p[0]+26,p[1]-4],[p[0]+38,p[1]+20]],"#1c1418");caveira(x,[p[0]-4*lado,p[1]-30],16,"#f4ead2")}
   if(t>.5){x.strokeStyle="#ff8a2a";x.lineWidth=6;circ(B,(t-.5)*300);x.fillStyle="#ffd23d";if(t<.8)estouro(B,30+(t-.5)*120)}},
  /* ÉPICO: o olhar, os pecados voltando e o fogo */
- olhar({x,t,A,B,W,H,larg,alt,linha,circ,estouro}){
+ olharvinganca({x,t,A,B,W,H,larg,alt,linha,circ,estouro}){
   const f=fundoCena(x,W,H,t,"#0c0200",.93),c=[W/2,H*.32],R=Math.min(W*.22,105);x.shadowColor="#ff5a1a";x.shadowBlur=35;
   for(let i=0;i<18;i++){const px=c[0]+(i-8.5)*R*.15,h=R*(1.1+Math.sin(t*30+i*2)*.35)*Math.min(1,t*4);poli(x,[[px-R*.2,c[1]+R*.1],[px+Math.sin(t*22+i)*R*.2,c[1]-R*.5-h],[px+R*.2,c[1]+R*.1]],i%2?"#ff5a1a":"#ffb23d")}
   caveira(x,c,R*(t<.55?1:1+(t-.55)*.5),"#f4ead2");
@@ -134,10 +134,91 @@ Object.assign(NOVOS,{
    x.strokeStyle="#ffd23d";x.lineWidth=14*(1-v)+1;circ(B,v*260);x.fillStyle="#fff";x.globalAlpha=f*(1-v);estouro(B,30+v*130)}
   x.globalAlpha=f},
 });
-Object.assign(ACERTO,{ricochete:.45,rasante:.4,liberacao:.7,joiastony:.68,abismo:.45,parasita:.45,drenagem:.6,klyntar:.66,chamado:.4,galhos:.5,guaxinim:.72,nossomos:.72,condenacao:.7,motoinferno:.55,olhar:.74});
-Object.assign(DUR,{ricochete:1100,rasante:1200,liberacao:2700,joiastony:3200,abismo:1000,parasita:1400,drenagem:900,klyntar:2800,chamado:1400,galhos:1400,guaxinim:1500,nossomos:3000,condenacao:1300,motoinferno:1300,olhar:3000});
-Object.assign(IMPACTO,{ricochete:"escudo",rasante:"corte",liberacao:"explosao",joiastony:"explosao",abismo:"corte",parasita:"soco",klyntar:"explosao",galhos:"explosao",guaxinim:"explosao",nossomos:"explosao",condenacao:"fogo",motoinferno:"fogo",olhar:"fogo"});
-Object.assign(SAIDA,{ricochete:"vento",rasante:"vento",liberacao:"magia",joiastony:"magia",parasita:"magia",drenagem:"magia",klyntar:"magia",chamado:"magia",nossomos:"magia",condenacao:"fogo",motoinferno:"fogo",olhar:"fogo"});
-CENAS.push("liberacao","joiastony","klyntar","nossomos","olhar");
+Object.assign(ACERTO,{escudosam:.45,rasante:.4,liberacao:.7,joiastony:.68,abismo:.45,parasita:.45,drenagem:.6,klyntar:.66,chamado:.4,galhos:.5,guaxinim:.72,nossomos:.72,condenacao:.7,motoinferno:.55,olharvinganca:.74});
+Object.assign(DUR,{escudosam:1100,rasante:1200,liberacao:2700,joiastony:3200,abismo:1000,parasita:1400,drenagem:900,klyntar:2800,chamado:1400,galhos:1400,guaxinim:1500,nossomos:3000,condenacao:1300,motoinferno:1300,olharvinganca:3000});
+Object.assign(IMPACTO,{escudosam:"escudo",rasante:"corte",liberacao:"explosao",joiastony:"explosao",abismo:"corte",parasita:"soco",klyntar:"explosao",galhos:"explosao",guaxinim:"explosao",nossomos:"explosao",condenacao:"fogo",motoinferno:"fogo",olharvinganca:"fogo"});
+Object.assign(SAIDA,{escudosam:"vento",rasante:"vento",liberacao:"magia",joiastony:"magia",parasita:"magia",drenagem:"magia",klyntar:"magia",chamado:"magia",nossomos:"magia",condenacao:"fogo",motoinferno:"fogo",olharvinganca:"fogo"});
+CENAS.push("liberacao","joiastony","klyntar","nossomos","olharvinganca");
 EPICAS.push(LIBERA,JOIAS,"Exército de Klyntar","Nós somos Groot",OLHAR);
-MIRA_ARTE.push("ricochete","rasante","abismo","parasita","drenagem","chamado","galhos","guaxinim","condenacao","motoinferno","liberacao","joiastony","klyntar","nossomos","olhar");
+MIRA_ARTE.push("escudosam","rasante","abismo","parasita","drenagem","chamado","galhos","guaxinim","condenacao","motoinferno","liberacao","joiastony","klyntar","nossomos","olharvinganca");
+
+/* ===== Espírito da Vingança: moto e olhar refeitos ===== */
+/* língua de fogo curva, da base p até a altura h, entortada por dx */
+const labareda=(x,p,l,h,dx,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(p[0]-l,p[1]);x.bezierCurveTo(p[0]-l*1.2,p[1]-h*.45,p[0]+dx*.2-l*.2,p[1]-h*.55,p[0]+dx,p[1]-h);x.bezierCurveTo(p[0]+dx*.5+l*.3,p[1]-h*.55,p[0]+l*1.3,p[1]-h*.35,p[0]+l,p[1]);x.quadraticCurveTo(p[0],p[1]+l*.9,p[0]-l,p[1]);x.fill()};
+const fogo=(x,p,l,h,dx)=>{labareda(x,p,l,h,dx,"rgba(190,20,0,.85)");labareda(x,p,l*.68,h*.74,dx*.7,"rgba(255,120,10,.92)");labareda(x,p,l*.36,h*.46,dx*.4,"#ffe27a")};
+/* caveira com mandíbula: r = meia largura, boca = quanto abriu (0 a 1) */
+const cranio=(x,c,r,boca,brilho,t)=>{x.save();x.translate(...c);x.scale(r/100,r/100);x.lineJoin="round";
+ const g=x.createRadialGradient(-20,-45,10,0,0,150);g.addColorStop(0,"#fffaf0");g.addColorStop(.55,"#e6d3ac");g.addColorStop(1,"#8a5a34");
+ const forma=(f,cor,borda=4)=>{x.beginPath();f();x.closePath();x.fillStyle=cor;x.fill();if(borda){x.lineWidth=borda;x.strokeStyle="#2a0c02";x.stroke()}};
+ const d=boca*34;
+ forma(()=>{x.moveTo(-58,42+d);x.lineTo(-48,92+d);x.quadraticCurveTo(0,122+d,48,92+d);x.lineTo(58,42+d);x.lineTo(34,66+d);x.lineTo(-34,66+d)},g);
+ if(boca>.15)halo(x,[0,62+d*.5],40*boca,"rgba(255,110,0,.95)");
+ forma(()=>{x.moveTo(-94,-8);x.bezierCurveTo(-112,-132,112,-132,94,-8);x.quadraticCurveTo(92,24,70,30);x.lineTo(62,66);x.quadraticCurveTo(0,82,-62,66);x.lineTo(-70,30);x.quadraticCurveTo(-92,24,-94,-8)},g);
+ for(let i=-3;i<=3;i++){forma(()=>x.rect(i*15-6.5,60,13,20-Math.abs(i)*2),"#f7ecd2",2.5);forma(()=>x.rect(i*14-6,74+d,12,17-Math.abs(i)),"#efe0c0",2.5)}
+ for(const l of[-1,1]){forma(()=>{x.moveTo(l*12,-14);x.lineTo(l*70,-40);x.quadraticCurveTo(l*78,8,l*48,16);x.quadraticCurveTo(l*16,18,l*12,-14)},"#140300");
+  if(brilho>0){halo(x,[l*42,-9],30*brilho+Math.sin(t*50)*3,"rgba(255,60,0,.95)");fogo(x,[l*44,-12],9*brilho,52*brilho,l*24)}}
+ forma(()=>{x.moveTo(0,14);x.lineTo(-13,44);x.lineTo(-3,40);x.lineTo(0,48);x.lineTo(3,40);x.lineTo(13,44)},"#1a0500",0);
+ x.strokeStyle="#4a1c08";x.lineWidth=3;x.beginPath();x.moveTo(8,-96);x.lineTo(-6,-72);x.lineTo(10,-58);x.lineTo(2,-40);x.moveTo(-6,-72);x.lineTo(-24,-64);x.stroke();
+ for(const l of[-1,1]){x.beginPath();x.moveTo(l*88,16);x.quadraticCurveTo(l*52,30,l*44,54);x.stroke()}
+ x.restore()};
+const roda=(x,p,r,giro,t)=>{x.save();x.translate(...p);
+ for(let i=0;i<11;i++){const g=i*.571+giro*.35;fogo(x,[Math.cos(g)*r,Math.sin(g)*r],r*.24,r*(.8+.3*Math.sin(t*60+i*2)),-r*1.1)}
+ x.strokeStyle="#140c0c";x.lineWidth=r*.34;x.beginPath();x.arc(0,0,r,0,7);x.stroke();x.strokeStyle="#ffb23d";x.lineWidth=r*.1;x.beginPath();x.arc(0,0,r*.8,0,7);x.stroke();
+ x.strokeStyle="#d8d0c8";x.lineWidth=2;for(let i=0;i<8;i++){const g=giro+i*.785;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(g)*r*.76,Math.sin(g)*r*.76);x.stroke()}
+ bola(x,[0,0],r*.2,"#e8e2da");x.restore()};
+/* moto e piloto desenhados olhando para a direita, centrados em 0,0 */
+const motoqueiro=(x,t)=>{const l=(pts,w,cor)=>{x.strokeStyle=cor;x.lineWidth=w;x.lineCap=x.lineJoin="round";x.beginPath();pts.forEach((p,i)=>x[i?"lineTo":"moveTo"](...p));x.stroke()};
+ roda(x,[-62,24],30,t*48,t);
+ for(const y of[16,28]){l([[-5,y],[-70,y-4]],8,"#6d6a70");l([[-5,y],[-70,y-4]],3,"#e8e4ea");fogo(x,[-78,y+1],6,30,-46)}
+ /* perna de trás e quadro */
+ l([[-16,-12],[14,4],[16,30]],11,"#0e0a0c");l([[-62,24],[-14,26],[22,22],[34,-16]],7,"#241a1e");
+ poli(x,[[-20,4],[24,0],[18,28],[-10,28]],"#55505a");for(let i=0;i<4;i++)l([[-10,9+i*5],[14,7+i*5]],2,"#d8d4dc");
+ poli(x,[[-44,-6],[-18,-14],[4,-8],[36,-22],[44,-6],[10,6],[-40,6]],"#1c1216");l([[-36,-1],[2,-3],[36,-17]],3,"#ff5a1a");
+ /* garfo longo, guidão e roda da frente */
+ l([[70,26],[34,-30]],9,"#8d8992");l([[70,26],[34,-30]],3,"#fff");l([[34,-30],[24,-42],[12,-38]],6,"#c8c4cc");bola(x,[46,-26],8,"#fff2a8");
+ roda(x,[70,26],30,t*48,t);
+ /* piloto: jaqueta, braço, perna, caveira em chamas */
+ poli(x,[[-28,-8],[-8,-56],[12,-52],[4,-10]],"#151014");l([[-24,-14],[-10,-52]],3,"#3b3238");
+ for(const p of[[-10,-54],[-2,-55],[6,-54]])poli(x,[[p[0]-4,p[1]],[p[0]-1,p[1]-11],[p[0]+4,p[1]]],"#d8d4dc");
+ l([[0,-48],[14,-28],[22,-39]],10,"#1d171b");bola(x,[22,-39],6,"#0e0a0c");l([[-18,-10],[8,-2],[18,26],[28,28]],12,"#171115");
+ for(let i=0;i<7;i++)fogo(x,[8-i*4,-66-Math.sin(i*1.9)*6],9,34+Math.sin(t*55+i*3)*10+i*2,-30-i*7);
+ cranio(x,[10,-70],17,.35,1,t)};
+Object.assign(NOVOS,{
+ motoinferno({x,t,A,B,W,H,larg,alt,circ,estouro}){
+  fundoCena(x,W,H,t,"#150300",.6);x.shadowBlur=0;
+  const dir=B[0]>=A[0]?1:-1,s=Math.max(.75,larg/155),y=B[1]+alt*.12,ini=B[0]-dir*(larg*2.4+60),fim=B[0]+dir*(larg*2+90);
+  const u=t<.5?t/.5:1+(t-.5)/.34,px=t<.5?ini+(B[0]-ini)*(u*u*.45+u*.55):B[0]+(fim-B[0])*(u-1),some=Math.min(1,(1-t)*4);
+  /* rastro de fogo que fica no chão */
+  x.globalAlpha=some;for(let q=ini,i=0;(px-q)*dir>30&&i<80;q+=dir*17,i++){const perto=1-Math.min(1,Math.abs(px-q)/420);fogo(x,[q,y+54*s],9*s,(20+42*perto+Math.sin(t*46+i*2.3)*12)*s,-dir*20*s)}
+  x.globalAlpha=1;
+  if(u<2){x.save();x.translate(px,y+Math.sin(t*90)*2);x.scale(dir*s,s);x.rotate(t>.3&&t<.52?-.2*Math.sin((t-.3)/.22*3.14):0);motoqueiro(x,t);x.restore()}
+  if(t>.48){const v=(t-.48)/.52,k=Math.sin(Math.min(1,v*1.4)*3.14);
+   for(let i=-3;i<=3;i++)fogo(x,[B[0]+i*larg*.15,B[1]+alt*.55],larg*.11,alt*(1.25-Math.abs(i)*.2)*k,Math.sin(t*30+i)*18);
+   x.strokeStyle="#ffd23d";x.lineWidth=12*(1-v)+1;circ(B,v*230);x.strokeStyle="#ff5a1a";x.lineWidth=7*(1-v)+1;circ(B,v*150);
+   if(v<.35){x.globalAlpha=1-v/.35;x.fillStyle="#fff2b8";estouro(B,40+v*260);x.globalAlpha=1}
+   for(let i=0;i<34;i++){const g=i*2.4,d=v*(90+i%7*34);bola(x,[B[0]+Math.cos(g)*d,B[1]+Math.sin(g)*d+v*v*90],3.5*(1-v),i%2?"#ffd23d":"#ff5a1a")}}},
+ olharvinganca({x,t,A,B,W,H,larg,alt,linha,circ,estouro}){
+  const f=fundoCena(x,W,H,t,"#0a0100",.95),R=Math.min(W*.23,118),c=[W/2,H*.34],ent=Math.min(1,t/.2);x.shadowBlur=0;
+  const g=x.createRadialGradient(c[0],c[1],10,c[0],c[1],Math.max(W,H)*.7);g.addColorStop(0,"rgba(255,90,0,.55)");g.addColorStop(.45,"rgba(120,10,0,.35)");g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<60;i++){const v=(t*1.3+i*.161)%1;bola(x,[(i*89)%W+Math.sin(t*7+i)*18,H*(1.05-v*1.1)],1.5+i%3,i%3?"#ff8a2a":"#ffe27a")}
+  /* a caveira surge do fogo, olha e abre a boca */
+  const recua=Math.max(0,Math.min(1,(t-.68)*6)),r=R*ent*(1+Math.max(0,Math.min(.22,(t-.3)*1.1)))*(1-recua*.3),cc=[c[0]+(t>.32&&t<.68?Math.sin(t*140)*3:0),c[1]+(1-ent)*90-recua*40];
+  for(let i=0;i<13;i++)fogo(x,[cc[0]+(i-6)*r*.16,cc[1]+r*.15-Math.cos((i-6)*.27)*r*.55],r*.19,r*(1.05+.4*Math.sin(t*34+i*1.7))*ent,(i-6)*r*.07+Math.sin(t*20+i)*14);
+  cranio(x,cc,r,Math.max(0,Math.min(1,(t-.34)*5))*(1-recua*.6),Math.max(0,Math.min(1,(t-.18)*7)),t);
+  if(t>.12&&t<.42){x.globalAlpha=f*Math.min(1,(t-.12)*8,(.42-t)*12);x.fillStyle="#ffd23d";x.strokeStyle="#2a0500";x.lineWidth=6;x.textAlign="center";x.font=`${Math.min(30,W*.07)}px Anton,Impact,sans-serif`;x.strokeText("OLHE NOS MEUS OLHOS",W/2,c[1]+R*1.95);x.fillText("OLHE NOS MEUS OLHOS",W/2,c[1]+R*1.95);x.globalAlpha=f}
+  /* o olhar atinge o rival */
+  const olhos=[-1,1].map(l=>[cc[0]+l*r*.42,cc[1]-r*.09]);
+  if(t>.4&&t<.74){const u=Math.min(1,(t-.4)*6);x.lineCap="round";for(const o of olhos){const p=vai(o,B,u);for(const[cor,w]of[["rgba(200,20,0,.6)",26],["#ff8a2a",13],["#fff2b8",4]]){x.strokeStyle=cor;x.lineWidth=w+Math.sin(t*90)*w*.15;x.beginPath();x.moveTo(...o);x.lineTo(...p);x.stroke()}}
+   if(u===1){halo(x,B,44+Math.sin(t*70)*7,"rgba(255,80,0,.9)")}}
+  /* as vítimas voltam para cobrar */
+  if(t>.46&&t<.8){for(let i=0;i<8;i++){const v=Math.min(1,Math.max(0,(t-.46-i*.018)/.24));if(!v||v===1)continue;const pos=k=>{const ang=i*.785+k*3.6,d=(1-k)*Math.max(larg*1.5,150);return[B[0]+Math.cos(ang)*d,B[1]+Math.sin(ang)*d]},p=pos(v);
+    for(let j=4;j>0;j--){x.globalAlpha=f*(.34-j*.06);bola(x,pos(Math.max(0,v-j*.05)),15-j*2,"#bcd0ff")}
+    x.globalAlpha=f*.92;bola(x,p,15,"#e4ecff");poli(x,[[p[0]-15,p[1]+2],[p[0]-7,p[1]+30],[p[0],p[1]+17],[p[0]+8,p[1]+28],[p[0]+15,p[1]+2]],"#e4ecff");for(const l of[-1,1])bola(x,[p[0]+l*5.5,p[1]-3],3.5,"#10142a");bola(x,[p[0],p[1]+7],4,"#10142a");x.globalAlpha=f}}
+  if(t>.72){const v=(t-.72)/.28,k=Math.sin(Math.min(1,v*1.25)*3.14);
+   for(let i=-5;i<=5;i++)fogo(x,[B[0]+i*larg*.11,B[1]+alt*.6],larg*.13,alt*(1.7-Math.abs(i)*.16)*k,Math.sin(t*28+i*2)*22);
+   x.strokeStyle="#ffd23d";x.lineWidth=16*(1-v)+1;circ(B,v*300);x.strokeStyle="#ff5a1a";x.lineWidth=10*(1-v)+1;circ(B,v*190);
+   if(v<.55){x.globalAlpha=f*(1-v/.55);cranio(x,B,44+v*90,.8,1,t);x.globalAlpha=f}
+   if(v<.2){x.globalAlpha=1-v/.2;x.fillStyle="#fff";x.fillRect(0,0,W,H)}}
+  x.globalAlpha=f},
+});
+ACERTO.motoinferno=.5;ACERTO.olharvinganca=.74;DUR.motoinferno=1900;DUR.olharvinganca=3400;
