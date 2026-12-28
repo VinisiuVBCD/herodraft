@@ -16,6 +16,7 @@ function comSim(f){
 }
 function prever(h,k){
  if(k[0]===ESTALO)return{dano:SIM.alvo?Math.floor(vidaMax(H(SIM.alvo))/2):50,rel:0,texto:"Metade da vida de todos os rivais, uma vez"};
+ if(k[0]===JOIAS)return{dano:SIM.alvo?vidaMax(H(SIM.alvo)):100,rel:0,texto:"70% de chance de nocautear. O Tony cai junto"};
  return comSim(()=>{
   const d=SIM.alvo?H(SIM.alvo):BONECO,c=SIM.cond;
   const um=(v,crit)=>{

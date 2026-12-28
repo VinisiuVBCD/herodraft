@@ -1,5 +1,5 @@
 let TROCA=false;
-const infoGolpe=(h,n)=>n===ESTALO?"⚡ 6 · metade da vida de todos os rivais · uma vez":`⚡ ${custo(h,n)||"grátis"} · dano ${n==="Contragolpe aranha"?"devolvido":danoAv(h,n)}`;
+const infoGolpe=(h,n)=>n===JOIAS?"⚡ 4 · 70% de nocautear · o Tony cai junto":n===ESTALO?"⚡ 6 · metade da vida de todos os rivais · uma vez":`⚡ ${custo(h,n)||"grátis"} · dano ${n==="Contragolpe aranha"?"devolvido":danoAv(h,n)}`;
 const pips=n=>`<span class="energia" aria-label="${n} de energia">${"⚡".repeat(n)}<i>${"⚡".repeat(EMAX-n)}</i></span>`;
 function painel(){
  const s=G.escolha,ev=G.ev[G.k-1],caixa=t=>`<div class="card escolha mut">${t}</div>`;
