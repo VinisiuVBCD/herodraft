@@ -1,5 +1,9 @@
 /* nome do herói -> imagem da carta. Para trocar uma, basta substituir o arquivo em imagens/ */
 const ARTE={
+ "Miles Morales":"imagens/miles-morales.jpg",
+ "Motoqueiro Cósmico":"imagens/motoqueiro-cosmico.jpg",
+ "Wanda Dinastia M":"imagens/wanda-dinastia-m.jpg",
+ "Ronin":"imagens/ronin.jpg",
  "Capitão Digno":"imagens/capitao-digno.jpg",
  "Rei Thor":"imagens/rei-thor.jpg",
  "Aranha de Ferro":"imagens/aranha-de-ferro.jpg",
