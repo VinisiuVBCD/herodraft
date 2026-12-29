@@ -31,11 +31,10 @@ for(const [n,v] of Object.entries(NOVAS)){
  HEROIS.push(h);VARIANTES[v.de]=n;RAR_VAR[n]=v.rar;TEMAS[n]=v.tema;SIMBOLO[n]=v.simbolo;
  if(v.passiva)PASSIVAS[n]=v.passiva;
  SKILLS[n]=v.golpes.map(g=>g.slice(0,4));
- for(const [g,,,,c,pena,fx,cor] of v.golpes){CUSTOS[g]=c;if(pena)PENA[g]=pena;FX[g]=[fx,cor];if(c)RECARGA[g]=c>4?3:2;NOVIDADES.push(g)}
+ for(const [g,,,,c,pena,fx,cor] of v.golpes){CUSTOS[g]=c;if(pena)PENA[g]=pena;FX[g]=[fx,cor];if(c)RECARGA[g]=c>4?3:2}
  ARENAS.forEach(a=>{if(a.m[v.de])a.m[n]=a.m[v.de]});
  SINERGIAS.forEach(s=>{if(s.m.includes(v.de))s.m.push(n)});
  Object.values(DE_TIPO).forEach(l=>{if(l.includes(v.de))l.push(n)});
- NOVIDADES.push(n);
 }
 CONTROLE.push("Choque venom");
 Object.assign(EXTRA,{"Emboscada":"+14 contra quem acabou de entrar"});

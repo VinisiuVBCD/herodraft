@@ -2,6 +2,8 @@
    A forma evoluída é um herói à parte, com .evo = nome do original. Herda arenas,
    sinergias, tipo, passiva e raridade. Golpe: [nome, força, texto, bônus, custo, penalidade] */
 const id=h=>h.evo||h.n;
+const JOIAS="Eu sou o Homem de Ferro",LIBERA="Liberação de vibranium",PARASITA="Simbionte parasita",OLHAR="Olhar da Vingança",
+ SAM="Capitão Sam Wilson",REI_PRETO="Rei de Preto",GRANDES=["Hulk","Thanos","Thor","Rhino","Homem-Areia","Ossos Cruzados"],CAPITAES=["Capitão América","Capitã Carter"];
 const ESTALO="Estalar de dedos",SEXTETO=["Doutor Octopus","Abutre","Electro","Homem-Areia","Rhino"];
 const EVOLUCOES={
  "Homem-Aranha":{n:"Aranha de Ferro",tema:"aranha",s:[9,9,8,9,8,8],quando:"2 nocautes, ou 1 em alguém do Sexteto Sinistro",pronto:c=>c.kos>=2||c.sexteto>0,golpes:[
@@ -21,6 +23,25 @@ const EVOLUCOES={
   ["Escudo e martelo",9,"arremessa o escudo e o rebate com o Mjolnir",{"Homem de Ferro":6},0,0,"bigorna","#cfe3ff"],
   ["Relâmpago digno",11,"chama o trovão e ganha 1 de energia",{"Thanos":6},3,4,"digno","#8fd0ff"],
   ["Avante, Vingadores",15,"o golpe final: +4 de dano por aliado caído",{"Thanos":8},5,0,"avante","#ffe9a0"]]},
+ "Falcão":{n:SAM,tema:"sam",rar:"epico",nova:1,s:[7,8,7,8,9,6],quando:"o Capitão América ou a Capitã Carter do seu time cair",pronto:c=>c.capCaiu,
+  passiva:["Asas de vibranium","guarda metade do dano dos golpes que recebe (até 40) para soltar na Liberação de vibranium"],golpes:[
+  ["Escudo ricochete",9,"o escudo quica e volta para a mão",{},0,0,"escudosam","#cfe3ff"],
+  ["Rasante alado",11,"corta o rival com as asas e às vezes enfraquece",{"Abutre":8},3,5,"rasante","#ff5a5a"],
+  [LIBERA,13,"as asas soltam de uma vez toda a energia guardada",{},5,0,"liberacao","#b06bff"]]},
+ "Homem de Ferro":{n:"Homem de Ferro das Joias",tema:"joias",nova:1,s:[9,7,8,10,6,10],quando:"encarar o Thanos com menos de 50% de vida",pronto:c=>c.rival==="Thanos"&&c.hp<c.max*.5,golpes:null,
+  extra:[JOIAS,0,"uma vez: 70% de chance de nocautear o rival na hora. O Tony cai junto, acertando ou não",{}]},
+ "Venom":{n:REI_PRETO,tema:"preto",nova:1,s:[10,7,9,6,8,9],quando:"encarar um grandão (Hulk, Thanos, Thor, Rhino, Homem-Areia ou Ossos Cruzados)",pronto:c=>GRANDES.includes(c.rival),golpes:[
+  ["Garras do abismo",9,"garras de simbionte que às vezes enfraquecem",{},0,0,"abismo","#c9c9ff"],
+  [PARASITA,8,"gruda um simbionte no rival, que drena a vida dele",{},3,6,"parasita","#8b5cff"],
+  ["Exército de Klyntar",16,"a escuridão viva engole o campo inteiro",{"Thor":8,"Hulk":8},5,0,"klyntar","#d8d8ff"]]},
+ "Rocket":{n:"Rocket e Groot",tema:"groot",rar:"epico",nova:1,piso:1,s:[8,3,10,5,7,6],quando:"Rocket chega a 50% de vida e sobrevive mais 3 rodadas em campo",pronto:c=>c.groot===0,golpes:[
+  ["Galhos e chumbo",9,"o Groot segura e o Rocket atira",{},0,0,"galhos","#9fdc6a"],
+  ["Arremesso de guaxinim",11,"o Groot joga o Rocket, que desce atirando e às vezes enfraquece",{},3,5,"guaxinim","#ffb23d"],
+  ["Nós somos Groot",14,"raízes cercam o rival e o canhão faz o resto; às vezes prende",{"Thanos":8},5,0,"nossomos","#b8ff7a"]]},
+ "Motoqueiro Fantasma":{n:"Espírito da Vingança",tema:"vinganca",nova:1,s:[10,7,9,5,7,10],quando:"ser o último vivo do time",pronto:c=>c.ultimo,golpes:[
+  ["Correntes da condenação",9,"correntes em chamas cercam o rival",{},0,0,"condenacao","#ff8a2a"],
+  ["Moto do inferno",11,"atropela deixando fogo e às vezes queima",{},3,5,"motoinferno","#ff5a1a"],
+  [OLHAR,13,"+10 de dano por cada nocaute que o rival já fez",{},5,0,"olharvinganca","#ffd23d"]]},
 };
 const EVO_DE={},EVO_NOMES=[];
 for(const [base,e] of Object.entries(EVOLUCOES)){
@@ -29,13 +50,15 @@ for(const [base,e] of Object.entries(EVOLUCOES)){
  if(e.golpes){
   SKILLS[e.n]=e.golpes.map(g=>g.slice(0,4));
   for(const [n,,,,c,pena,fx,cor] of e.golpes){CUSTOS[n]=c;if(pena)PENA[n]=pena;FX[n]=[fx,cor];if(c)RECARGA[n]=c>4?3:2}
- }else SKILLS[e.n]=[...SKILLS[base],[ESTALO,0,"uma vez: todos os rivais, até os do banco, perdem metade da vida",{}]];
+ }else SKILLS[e.n]=[...SKILLS[base],e.extra||[ESTALO,0,"uma vez: todos os rivais, até os do banco, perdem metade da vida",{}]];
  ARENAS.forEach(a=>{if(a.m[base])a.m[e.n]=a.m[base]});
  SINERGIAS.forEach(s=>{if(s.m.includes(base))s.m.push(e.n)});
  Object.values(DE_TIPO).forEach(l=>{if(l.includes(base))l.push(e.n)});
  if(PASSIVAS[base])PASSIVAS[e.n]=PASSIVAS[base];
  if(AJUSTE[base])AJUSTE[e.n]=AJUSTE[base];
- RAR_VAR[e.n]=raridade(b);TEMAS[e.n]=e.tema;SIMBOLO[e.n]="✦";
+ RAR_VAR[e.n]=e.rar||raridade(b);TEMAS[e.n]=e.tema;SIMBOLO[e.n]="✦";
+ if(e.passiva){const p=PASSIVAS[base];PASSIVAS[e.n]=p?[`${p[0]} + ${e.passiva[0]}`,`${p[1]}; ${e.passiva[1]}`]:e.passiva}
+ if(e.nova)NOVIDADES.push(e.n,...(e.golpes?e.golpes.map(g=>g[0]):[e.extra[0]]),...(e.passiva?[PASSIVAS[e.n][0]]:[]));
 }
 /* molduras das evoluções: desenho do canto (vale para os 4), brasão do topo e laterais */
 const P=(d,f,w=1.5,c="#1a0d12")=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
@@ -64,10 +87,12 @@ Object.assign(ENFEITES,{
   P("M36 18C24 16 14 4 2 2C8 8 8 12 14 14C8 14 8 16 12 20C20 18 20 22 18 24C26 22 30 26 38 26ZM64 18C76 16 86 4 98 2C92 8 92 12 86 14C92 14 92 16 88 20C80 18 80 22 82 24C74 22 70 26 62 26Z","#eef4ff")+P("M50 2L56 13L68 14L59 22L62 34L50 28L38 34L41 22L32 14L44 13Z","#c0392b")+P("M50 10L53 17L60 18L55 22L56 29L50 25L44 29L45 22L40 18L47 17Z","#fff",0),
   P("M14 2L4 34H11L5 78L18 30H10Z","#fff27a"),"✦ SE FOR DIGNO ✦","AVANTE"),
 });
+CUSTOS[JOIAS]=4;FX[JOIAS]=["joiastony","#ffd23d"];RECARGA[JOIAS]=0;
+FX["Chamado do Groot"]=["chamado","#9fdc6a"];FX["Drenagem"]=["drenagem","#8b5cff"];
 CUSTOS[ESTALO]=6;FX[ESTALO]=["estalo","#e9b3ff"];RECARGA[ESTALO]=0;
 FX["Evolução"]=["evolucao","#ffe9a0"];
 PERFURA.push("Enxame nanotec");CERTEIRO.push("Gungnir");
-METAL.push("Garras de ferro","Gungnir");ENERGIA.push("Supernova da Fênix","Relâmpago digno","Tempestade do Rei",ESTALO);
+METAL.push("Garras de ferro","Gungnir","Escudo ricochete","Rasante alado","Correntes da condenação");ENERGIA.push(LIBERA);ENERGIA.push("Supernova da Fênix","Relâmpago digno","Tempestade do Rei",ESTALO);
 PRIORIDADE["Teia de impacto"]=1;
 Object.assign(EXTRA,{"Enxame nanotec":"atravessa escudos e armaduras","Gungnir":"nunca erra","Devorar estrela":"recupera vida igual a metade do dano",
  "Relâmpago digno":"ganha 1 de energia","Avante, Vingadores":"+4 de dano por aliado caído","Estalar de dedos":"uma vez por partida; ignora qualquer defesa e não derruba ninguém"});

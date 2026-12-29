@@ -24,7 +24,7 @@ const tipoGolpe=(h,n)=>n==="Golpe comum"?null:RODA.find(t=>OUTRO_TIPO[t].include
 /* 1 = vantagem, -1 = desvantagem */
 const relacao=(ataque,alvo)=>!ataque||!tipoDe(alvo.n)?0:forteContra(ataque).includes(tipoDe(alvo.n))?1:forteContra(tipoDe(alvo.n)).includes(ataque)?-1:0;
 /* bônus contra um alvo específico vale mais que o tipo: anula a desvantagem */
-const relGolpe=(h,alvo,k)=>{if(k[0]==="Estalar de dedos")return 0;const r=relacao(tipoGolpe(h,k[0]),alvo);return r<0&&bonusAlvo(k,alvo)?0:r};
+const relGolpe=(h,alvo,k)=>{if(k[0]==="Estalar de dedos"||k[0]==="Eu sou o Homem de Ferro")return 0;const r=relacao(tipoGolpe(h,k[0]),alvo);return r<0&&bonusAlvo(k,alvo)?0:r};
 const chip=t=>t?`<span class="tipo" style="background:${TIPOS[t][2]}">${TIPOS[t][1]} ${TIPOS[t][0]}</span>`:"";
 const marcaTipo=r=>r>0?'<b class="vant">▲ vantagem</b>':r<0?'<b class="desv">▼ desvantagem</b>':"";
 const rodaTexto=()=>`<details class="roda"><summary>Tabela de tipos</summary>${RODA.map(t=>`<p>${chip(t)} forte contra ${forteContra(t).map(chip).join(" ")}</p>`).join("")}<p class="mut">Vantagem: +25% de dano. Desvantagem: -20%. Golpe forte contra um herói específico ignora a desvantagem contra ele.</p></details>`;
@@ -62,7 +62,15 @@ const EXTRA={
 "Relâmpago":"50% de chance: sobrecarrega: o rival perde 1 de energia","Ferrão da Viúva":"50% de chance: choque: o rival perde 1 de energia","Exército de formigas":"50% de chance: distrai: o rival perde 1 de energia","Canção de ninar":"50% de chance: dá sono: o rival perde 2 de energia",
 "Soldado veterano":"experiência: ganha 1 de energia","Arremesso de escudo":"o escudo volta: 50% de chance de bloquear metade do próximo golpe",
 "Mordida":"recupera vida igual a um terço do dano","Encolher e socar":"some de vista: o próximo golpe contra ele pode errar","Salto mortal":"acrobacia: o próximo golpe contra ela pode errar",
-"Olhar de penitência":"soma metade do dano que o rival acabou de causar"};
+"Olhar de penitência":"soma metade do dano que o rival acabou de causar",
+"Rasante alado":"50% de chance: o rival fica enfraquecido",
+"Liberação de vibranium":"soma toda a energia guardada nas asas",
+"Garras do abismo":"25% de chance: o rival fica enfraquecido",
+"Simbionte parasita":"enfraquece o rival e drena 7 de vida nas 3 próximas vezes dele, mesmo que saia e volte",
+"Arremesso de guaxinim":"50% de chance: o rival fica enfraquecido",
+"Nós somos Groot":"50% de chance: o rival perde a vez",
+"Moto do inferno":"50% de chance: o rival pega fogo",
+"Olhar da Vingança":"+10 de dano por cada nocaute que o rival fez"};
 const CERTEIRO=["Ataque do Redwing","Alvo na mosca","Faro de caçador","Tiro certeiro","Rajada ricochete"],PERFURA=["Fúria do sobrevivente","Investida do Rino","Garras de adamantium","Joia do Poder","Gigante"];
 const DRENA={"Escudo da rainha":1,"Descarga paralisante":1,"Roubo de tecnologia":1,"Exército de drones":1,"Relâmpago":1,"Ferrão da Viúva":1,"Exército de formigas":1,"Canção de ninar":2};
 const opcoesTurno=(h,st,en)=>golpesDe(h).map(k=>{const c=custo(h,k[0]);return{nome:k[0],custo:c,motivo:semAsgard(k[0])||(k[0]===ESTALO&&st.estalou?"já usado":k[0]==="Contragolpe aranha"&&!st.recebido?"só depois de levar dano":CONTROLE.includes(k[0])&&st.ultima===k[0]?"não pode repetir agora":c>en?`falta energia (⚡${c})`:"")}});
@@ -79,7 +87,7 @@ const golpesDe=h=>h.n===SUPREMO&&G?.roubado?[...SKILLS[h.n],golpe(h,G.roubado)]:
 const semAsgard=n=>n==="Ilusão de Asgard"&&G?.arena?.n==="Asgard"?"já estamos em Asgard":"";
 function roubar(vencedor,caido){
  if(pas(vencedor)!==SUPREMO)return"";
- const k=SKILLS[caido.n].filter(x=>x[0]!=="Contragolpe aranha"&&x[0]!==ESTALO).sort((a,b)=>custo(caido,b[0])-custo(caido,a[0]))[0];
+ const k=SKILLS[caido.n].filter(x=>x[0]!=="Contragolpe aranha"&&x[0]!==ESTALO&&x[0]!==JOIAS).sort((a,b)=>custo(caido,b[0])-custo(caido,a[0]))[0];
  G.roubado=k[0];return` 👁 Ele roubou o golpe ${k[0]}.`;
 }
 /* sem nome (modo automático), sorteia entre os disponíveis */
@@ -92,7 +100,7 @@ function sortear(h,st,nome){
  return k;
 }
 const novoEstado=()=>({recarga:{},esquiva:false,cego:false,intangivel:false,agiu:false,ultima:"",seguidas:0,recebido:0,fogo:0,maldicao:0,preso:false,fraco:false,confuso:false,refletir:false,escudo:false,herdado:false,invisivel:false,novo:false});
-marcas=(st,h)=>[h&&calado(h)&&"🚫 passiva anulada",st.invisivel&&"🫥 invisível",st.herdado&&"🛡 escudo da Carter",st.fogo&&`🔥 queimando (${st.fogo})`,st.maldicao&&`🟢 amaldiçoado (${st.maldicao})`,st.preso&&"⛓ "+st.preso,st.fraco&&"🕸 enfraquecido",st.confuso&&"🌀 confuso",st.refletir&&"🔁 golpe vai voltar",st.escudo&&"🛡 protegido",st.cego&&"💨 cego",st.esquiva&&"🌫 esquivo",st.intangivel&&"👻 intangível"].filter(Boolean).join(" · ");
+marcas=(st,h)=>[h&&calado(h)&&"🚫 passiva anulada",st.guardado&&`🪽 energia guardada (${st.guardado})`,st.parasita&&`🕷 parasita (${st.parasita})`,st.groot>0&&h?.n==="Rocket"&&`🌱 Groot a caminho (${st.groot})`,st.invisivel&&"🫥 invisível",st.herdado&&"🛡 escudo da Carter",st.fogo&&`🔥 queimando (${st.fogo})`,st.maldicao&&`🟢 amaldiçoado (${st.maldicao})`,st.preso&&"⛓ "+st.preso,st.fraco&&"🕸 enfraquecido",st.confuso&&"🌀 confuso",st.refletir&&"🔁 golpe vai voltar",st.escudo&&"🛡 protegido",st.cego&&"💨 cego",st.esquiva&&"🌫 esquivo",st.intangivel&&"👻 intangível"].filter(Boolean).join(" · ");
 function calcular(a,d,k,hpA,time,eu){
  const recebido=eu.recebido,surpresa=!eu.agiu;eu.agiu=true;
  /* contragolpe: exatamente o que levou, sem esquiva nem modificadores */
@@ -127,6 +135,9 @@ function calcular(a,d,k,hpA,time,eu){
  if(raridade(a)==="comum")dano=Math.min(dano,base*1.25);
  /* teto por raridade: quanto mais comum, menor o golpe mais forte possível */
  dano=Math.min(dano,TETO[raridade(a)]+(bonusEvo(a)?8:0));
+ /* bônus que passam do teto: foram conquistados durante a luta */
+ if(k[0]===LIBERA&&eu.guardado){dano+=eu.guardado;notas.push(`+${eu.guardado} guardados nas asas`)}
+ if(k[0]===OLHAR&&eu.kosRival){dano+=10*eu.kosRival;notas.push("os pecados do rival")}
  return{dano:Math.round(dano),notas};
 }
 function lutar(){
@@ -159,7 +170,7 @@ function defesa(d,golpe,dano){
 }
 /* 1 = o confronto aumenta o dano, -1 = diminui (tipo e bônus contra o alvo) */
 function saldo(a,d,k){
- if(k[0]==="Contragolpe aranha"||k[0]===ESTALO)return 0;
+ if(k[0]==="Contragolpe aranha"||k[0]===ESTALO||k[0]===JOIAS)return 0;
  const base=G.modo==="turno"?danoAv(a,k[0]):10+k[1]*2,m=relGolpe(a,d,k);
  return Math.sign(Math.round((base+bonusAlvo(k,d))*(m>0?1.25:m<0?.8:1))-base);
 }
@@ -170,6 +181,11 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
      /* r.estalar() tira metade do banco e devolve [[nome, perdido]] */
      const n=Math.floor(hp[d]/2),banco=r.estalar();ferir(d,n);eu.estalou=true;
      foto(`<b>${h[a].n}</b> estala os dedos: <b>todos os rivais perdem metade da vida</b>.${cura}`,{golpe:ESTALO,de:a,dano:n,banco});
+     return;
+    }
+    if(k[0]===JOIAS){
+     const ok=Math.random()<.7,dano=ok?hp[d]:0;if(ok)ferir(d,dano);ferir(a,hp[a]);eu.joias=true;
+     foto(`<b>${h[a].n}</b>: “<b>Eu sou o Homem de Ferro</b>”. ${ok?`O estalo apaga <b>${h[d].n}</b>`:"O estalo <b>falhou</b>"}, e o Tony cai.${cura}`,{golpe:JOIAS,de:a,dano});
      return;
     }
     let dano=r.dano;
@@ -193,6 +209,10 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
      if(!certo&&rival.intangivel&&dano){dano=0;rival.intangivel=false;r.notas.push(`atravessou ${h[d].n}`);r.errou=true}
      if(!perf){const[n,nota]=defesa(h[d],k[0],dano);dano=n;if(nota)r.notas.push(nota)}
      ferir(d,dano);rival.recebido=dano;
+     if(dano&&h[d].n===SAM&&pas(h[d])==="Falcão")rival.guardado=Math.min(40,(rival.guardado||0)+Math.round(dano/2));
+     if(k[0]===LIBERA&&!r.errou)eu.guardado=0;
+     if(k[0]===PARASITA&&!r.errou){rival.parasita=3;rival.fraco=true;r.notas.push("o simbionte grudou e enfraqueceu o rival")}
+     if(k[0]==="Garras do abismo"&&!r.errou&&Math.random()<.25){rival.fraco=true;r.notas.push("o rival ficou enfraquecido")}
      if(!r.errou){
       const n=k[0];
       const drenou=DRENA[n]&&energia&&Math.random()<.5;
@@ -207,12 +227,13 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
      if(!r.errou){
       if(k[0]==="Fogo infernal")rival.fogo=3;
       const meio=(nomes,aviso,f)=>{if(nomes.includes(k[0])&&Math.random()<.5){f();r.notas.push(aviso)}};
-      meio(["Moto estelar","Supernova da Fênix","Mísseis incendiários","Força Fênix","Bomba abóbora"],"o rival pegou fogo",()=>rival.fogo=2);
+      meio(["Moto estelar","Supernova da Fênix","Mísseis incendiários","Força Fênix","Bomba abóbora","Moto do inferno"],"o rival pegou fogo",()=>rival.fogo=2);
       meio(["Portais"],"o próximo golpe do rival vai voltar",()=>rival.refletir=true);
       meio(["Realidade alterada","Ilusão mental","Duplicata perfeita","Domínio mental","Truque de Loki"],"o rival ficou confuso",()=>{if(pas(h[d])!=="Jean Grey")rival.confuso=true});
       meio(["Traje de vibranium","Formação defensiva","Pele blindada","Escudo místico","Campo de força","Bênção de Odin"],"ficou protegido",()=>eu.escudo=true);
-      meio(["Análise tática","Teia de impacto","Aperto de aço"],"o rival ficou enfraquecido",()=>rival.fraco=true);
+      meio(["Análise tática","Teia de impacto","Aperto de aço","Rasante alado","Arremesso de guaxinim"],"o rival ficou enfraquecido",()=>rival.fraco=true);
       meio(["Ataque no escuro","Tempestade de areia"],"o rival ficou cego",()=>{if(pas(h[d])!=="Demolidor"&&pas(h[d])!=="Jean Grey")rival.cego=true});
+      meio(["Nós somos Groot"],"o rival ficou preso nas raízes",()=>rival.preso="preso");
       meio(["Choque venom"],"o rival ficou paralisado",()=>rival.preso="paralisado");
       if(k[0]==="Teia simbionte")rival.fraco=true;
       if(k[0]==="Nevasca")rival.preso="congelado";
@@ -234,6 +255,8 @@ function posTurno(h,hp,est,a,voltou,foto){
    /* queimadura no fim do turno de quem está queimando */
    if(hp[a]&&hp[d]&&eu.fogo){eu.fogo--;ferir(a,8);foto(`🔥 <b>${h[a].n}</b> sofre <b>8 de dano</b> da queimadura.`,{golpe:"Queimadura",de:d,dano:8})}
    if(hp[a]&&hp[d]&&eu.maldicao){eu.maldicao--;ferir(a,4);foto(`🟢 <b>${h[a].n}</b> sofre <b>4 de dano</b> da maldição.`,{golpe:"Maldição",de:d,dano:4})}
+   if(hp[a]&&hp[d]&&eu.parasita){eu.parasita--;const n=Math.min(7,hp[a]);ferir(a,n);
+    foto(`🕷 O simbionte drena <b>${n} de vida</b> de <b>${h[a].n}</b>.`,{golpe:"Drenagem",de:d,dano:n})}
    for(const x of[0,1])if(!hp[x]&&pas(h[x])==="Doutor Estranho"&&!voltou.has(x)){
     voltou.add(x);hp[x]=25;
     foto(`⏳ <b>${h[x].n}</b> usa o <b>Olho de Agamotto</b>, volta no tempo e fica com 25 de vida.`,{golpe:"Olho de Agamotto",de:1-x,dano:null});
@@ -261,9 +284,17 @@ function* motorTurno(ev){
  const adaptarTodos=()=>{for(const p of[0,1])if(pendente[p]&&hp[p]&&hp[1-p]){pendente[p]=false;const t=adaptar(h[p],h[1-p]);if(t)foto(t,{golpe:"Adaptação",de:p,dano:null})}};
  const evoluir=p=>{
   const me=at(p),x=h[p];
-  if(evoluiu[p]||!hp[p]||!podeEvoluir(x,{...conta(x.n),hp:hp[p],max:vidaMax(x),caidos:S[p].filter(y=>y.hp<=0).length}))return;
+  if(evoluiu[p]||!hp[p]||!podeEvoluir(x,{...conta(x.n),hp:hp[p],max:vidaMax(x),caidos:S[p].filter(y=>y.hp<=0).length,
+   capCaiu:S[p].some(y=>y.hp<=0&&CAPITAES.includes(y.h.n)),rival:id(h[1-p]),ultimo:!reservas(p).length,groot:me.st.groot}))return;
   evoluiu[p]=true;const vida=vidaEvoluida(x,hp[p]),txt=textoEvo(x,vida),fx=fxEvo(x,p);
   me.h=h[p]=EVO_DE[x.n];me.hp=hp[p]=vida;me.en=Math.min(EMAX,me.en+(EVOLUCOES[x.n].energia??2));limpar(est[p]);foto(txt,fx);
+ };
+ /* o Rocket ferido chama o Groot: a contagem só anda com ele em campo */
+ const chamarGroot=p=>{
+  const st=at(p).st;
+  if(!G.evolui||evoluiu[p]||h[p].n!=="Rocket"||!hp[p])return;
+  if(st.groot>0)st.groot--;
+  else if(st.groot===undefined&&hp[p]<=vidaMax(h[p])*.5){st.groot=3;foto(`📣 <b>Rocket</b> chama o Groot! Ele chega depois de 3 rodadas com o Rocket em campo.`,{golpe:"Chamado do Groot",de:p,dano:null})}
  };
  for(const p of[0,1])est[p].invisivel=pas(h[p])===MILES;
  foto("A batalha começou! Os dois escolhem ao mesmo tempo.");adaptarTodos();
@@ -292,8 +323,8 @@ function* motorTurno(ev){
     /* se drenaram a energia antes da vez dele, sai o golpe grátis */
     if(custo(h[a],escolha)>me.en){const g=SKILLS[h[a].n].find(k=>!custo(h[a],k[0]))[0];aviso+=`${h[a].n} ficou sem energia para ${escolha} e usou o golpe grátis. `;escolha=g}
     const k=golpe(h[a],escolha);me.en-=custo(h[a],k[0]);usar(eu,k[0]);
-    eu.vidaRival=hp[d]/vidaMax(h[d]);eu.ultimo=!reservas(a).length;eu.caidos=S[a].filter(y=>y.hp<=0).length;eu.contraNovo=est[d].novo;
-    const r=k[0]===ESTALO?{notas:[],estalar:()=>S[d].filter((y,i)=>i!==idx[d]&&y.hp>0).map(y=>{const n=Math.floor(y.hp/2);y.hp-=n;return[y.h.n,n]})}:calcular(h[a],h[d],k,hp[a],G.time[a],eu);eu.recebido=0;
+    eu.vidaRival=hp[d]/vidaMax(h[d]);eu.ultimo=!reservas(a).length;eu.caidos=S[a].filter(y=>y.hp<=0).length;eu.contraNovo=est[d].novo;eu.kosRival=conta(h[d].n).kos+(h[d].evo?conta(h[d].evo).kos:0);
+    const r=k[0]===JOIAS?{notas:[]}:k[0]===ESTALO?{notas:[],estalar:()=>S[d].filter((y,i)=>i!==idx[d]&&y.hp>0).map(y=>{const n=Math.floor(y.hp/2);y.hp-=n;return[y.h.n,n]})}:calcular(h[a],h[d],k,hp[a],G.time[a],eu);eu.recebido=0;
     if(h[a].n===SUPREMO&&k[0]===G.roubado)G.roubado=null;
     resolver(h,hp,est,a,k,r,cura,marca,(p,v)=>{at(p).en=Math.max(0,Math.min(EMAX,at(p).en+v))});
    }
@@ -301,6 +332,8 @@ function* motorTurno(ev){
    at(0).hp=hp[0];at(1).hp=hp[1];
   }
   for(const p of[0,1])est[p].novo=false;
+  /* estalo do Tony derrubou os dois últimos: vence quem estalou */
+  if(!hp[0]&&!hp[1]&&!reservas(0).length&&!reservas(1).length){G.venc=est[0].joias?0:1;at(0).hp=at(1).hp=0;foto(`💥 Os dois caíram. O sacrifício do Tony decide a luta.`);return}
   for(const p of[0,1].filter(p=>!hp[p])){
    const v=1-p;let fim=`💥 ${h[p].n} caiu.`;
    const grito=chegaDeMutantes(h[p],p,11);if(grito)foto(grito,{golpe:"Chega de mutantes!",de:p,dano:null});
@@ -314,7 +347,7 @@ function* motorTurno(ev){
    entrar(p,esc2[p].slice(8));foto(`🔄 <b>${h[p].n}</b> entra na luta.`);
   }
   passarRodada();adaptarTodos();
-  for(const p of[0,1]){if(hp[p])conta(h[p].n).turnos++;evoluir(p)}
+  for(const p of[0,1]){if(hp[p])conta(h[p].n).turnos++;chamarGroot(p);evoluir(p)}
  }
 }
 function* motor(ev){
@@ -401,7 +434,7 @@ function escolhaBot(){
  const boas=(e.reservas||[]).map(nota).filter(x=>x.r>0);
  if(av&&relacao(tipoDe(rival.n),eu)>0&&boas.length&&Math.random()<.25)return"@trocar:"+melhor(boas).n;
  const l=e.ataques.filter(a=>!a.motivo).map(a=>{const k=golpe(eu,a.nome),r=av?relGolpe(eu,rival,k):0;
-  const base=a.nome==="Contragolpe aranha"?e.recebido:a.nome===ESTALO?70:((av?danoAv(eu,a.nome):10+k[1]*2)+bonusAlvo(k,rival))*(r>0?1.25:r<0?.8:1);
+  const base=a.nome==="Contragolpe aranha"?e.recebido:a.nome===ESTALO||a.nome===JOIAS?70:((av?danoAv(eu,a.nome):10+k[1]*2)+bonusAlvo(k,rival))*(r>0?1.25:r<0?.8:1);
   return{n:a.nome,c:a.custo||0,v:base+(CONTROLE.includes(a.nome)?14:0)+(av&&EXTRA[a.nome]?5:0)}});
  if(av&&e.energia<6&&e.ataques.some(x=>x.nome===ESTALO&&x.motivo!=="já usado")&&Math.random()<.4)return"@concentrar";
  /* às vezes guarda energia para o golpe grande */

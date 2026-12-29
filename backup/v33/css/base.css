@@ -64,3 +64,4 @@ input#meunome{font:600 1rem Barlow,sans-serif;padding:8px 10px;border:2px solid 
 @media (prefers-reduced-motion:reduce){.nm i,.nm u{animation:none!important}}
 input#codigo{font:700 1.4rem Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;width:9em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 .codigo{font:3rem Anton,Impact,sans-serif;letter-spacing:.25em;margin:4px 0}.link{overflow-wrap:anywhere;user-select:all}
+.secao{width:100%}.secao>summary{cursor:pointer;display:flex;align-items:center;gap:10px}.secao>summary::before{content:"▶"}.secao[open]>summary::before{content:"▼"}.secao>summary h2{margin:8px 0}.secao>summary::-webkit-details-marker{display:none}
