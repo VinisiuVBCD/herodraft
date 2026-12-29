@@ -1,9 +1,10 @@
 /* ===== BATALHA ===== */
-const vidaMax=h=>Math.round((80+h.s[2]*6)*bonus(h));
+const vidaMax=h=>Math.round((80+h.s[2]*6)*bonus(h)*(G?.livre?AR_VIDA:1));
 /* habilidades de controle não podem ser repetidas em seguida; as outras, no máximo 2 vezes */
 const CONTROLE=["Rosnado do velho","Armadilha elétrica","Sono profundo","Gaiola de metal","Teia simbionte","Nevasca","Quarta parede","Flecha de fumaça","Intangível","Teia","Faixas de Cyttorak","Canção de ninar"];
 const GOLPE_COMUM=["Golpe comum",3,"um ataque simples enquanto as habilidades recarregam",{}];
-const limite=k=>CONTROLE.includes(k)?1:2;
+const limite=k=>semRepetir(k)?1:2;
+const semRepetir=k=>CONTROLE.includes(k)||k==="Salto mortal";
 /* ===== TIPOS: cada um é forte contra os dois seguintes na roda ===== */
 const TIPOS={forca:["Força","💪","#b4451f"],tec:["Tecnologia","⚙","#1b7f8e"],mutante:["Mutante","🧬","#2e8b3d"],magia:["Magia","🔮","#8434c4"],cosmico:["Cósmico","🌌","#3450c4"],combate:["Combate","🎯","#8a6a14"]};
 const RODA=Object.keys(TIPOS);
@@ -37,7 +38,7 @@ const DANO_CUSTO={0:16,2:26,3:31,4:38,5:45,6:52};
 /* quanto o golpe perde de dano por causa do efeito que carrega */
 const PENA={"Duplicata perfeita":6,"Ilusão de Asgard":14,"Rosnado do velho":12,"Formação defensiva":6,"Runa devoradora":4,"Corrida em círculos":8,"Pele blindada":6,"Tempestade de areia":6,"Roubo de tecnologia":4,"Armadilha elétrica":18,"Empatia":6,"Sono profundo":18,"Escudo místico":6,"Domínio mental":6,"Restaurar matéria":6,"Faixas de Cyttorak":18,"Nevasca":18,"Gaiola de metal":18,"Teia":12,"Canção de ninar":12,"Flecha de fumaça":12,"Quarta parede":12,"Intangível":12,"Teia simbionte":10,
 "Mísseis incendiários":6,"Traje de vibranium":6,"Ataque no escuro":6,"Truque de Loki":6,"Bomba abóbora":6,"Campo de força":6,"Aperto de aço":6,"Fogo infernal":10};
-/*AJ*/const AJUSTE={"Loki Antigo":3,"Doutor Estranho Supremo":2,"Thor Sapo":-11,"Falcão":1,"Electro":1,"Abutre":1,"Rocket":1,"Mantis":1,"Wong":1,"Ultron":-2,"Surfista Prateado":-2,"Homem-Aranha":3,"Homem de Ferro":3,"Capitão América":-3,"Doutor Estranho":-3,"Wolverine":-3,"Feiticeira Escarlate":3,"Pantera Negra":-1,"Tempestade":3,"Visão":-2,"Magneto":3,"Duende Verde":3,"Gamora":-3,"Homem-Formiga":-3,"Nova":3,"Doutor Octopus":3,"Deadpool":-2,"Capitã Marvel":1,"Motoqueiro Fantasma":3,"Ossos Cruzados":2,"Ciclope":3,"Loki":-1,"Justiceiro":2,"Hulk":1,"Viúva Negra":1,"Thanos":1,"Demolidor":2,"Gavião Arqueiro":1};
+/*AJ*/const AJUSTE={"Loki Antigo":3,"Doutor Estranho Supremo":2,"Thor Sapo":-11,"Falcão":1,"Electro":1,"Abutre":1,"Rocket":1,"Mantis":1,"Wong":1,"Ultron":-2,"Surfista Prateado":-2,"Homem-Aranha":3,"Homem de Ferro":3,"Capitão América":-3,"Doutor Estranho":-3,"Wolverine":-3,"Feiticeira Escarlate":3,"Pantera Negra":-1,"Tempestade":3,"Visão":-2,"Magneto":3,"Duende Verde":3,"Gamora":-6,"Homem-Formiga":-3,"Nova":3,"Doutor Octopus":3,"Deadpool":-2,"Capitã Marvel":1,"Motoqueiro Fantasma":3,"Ossos Cruzados":2,"Ciclope":3,"Loki":-1,"Justiceiro":2,"Hulk":1,"Viúva Negra":1,"Thanos":1,"Demolidor":2,"Gavião Arqueiro":1};
 const custo=(h,n)=>CUSTOS[n]||0;
 /* [golpe grátis, golpes pagos] */
 const RAR_DANO={mitico:[2,4],lend:[2,4],epico:[1,3],raro:[0,0],comum:[0,-1]};
@@ -48,7 +49,7 @@ const EXTRA={
 "Fúria do sobrevivente":"atravessa escudos e armaduras; mais forte quanto mais ferido",
 "Escudo da rainha":"50% de chance: o rival perde 1 de energia",
 "Ataque do Redwing":"nunca erra: o drone persegue",
-"Corrida em círculos":"vira um borrão: o próximo golpe contra ele pode errar",
+"Corrida em círculos":"vira um borrão: 50% de chance de o próximo golpe contra ele errar",
 "Descarga paralisante":"50% de chance: o rival perde 1 de energia",
 "Investida do Rino":"atravessa escudos e armaduras",
 "Roubo de tecnologia":"50% de chance: o rival perde 1 de energia e você ganha 1",
@@ -61,7 +62,7 @@ const EXTRA={
 "Garras de adamantium":"atravessa escudos e armaduras","Joia do Poder":"atravessa escudos e armaduras","Gigante":"atravessa escudos e armaduras",
 "Relâmpago":"50% de chance: sobrecarrega: o rival perde 1 de energia","Ferrão da Viúva":"50% de chance: choque: o rival perde 1 de energia","Exército de formigas":"50% de chance: distrai: o rival perde 1 de energia","Canção de ninar":"50% de chance: dá sono: o rival perde 2 de energia",
 "Soldado veterano":"experiência: ganha 1 de energia","Arremesso de escudo":"o escudo volta: 50% de chance de bloquear metade do próximo golpe",
-"Mordida":"recupera vida igual a um terço do dano","Encolher e socar":"some de vista: o próximo golpe contra ele pode errar","Salto mortal":"acrobacia: o próximo golpe contra ela pode errar",
+"Mordida":"recupera vida igual a um terço do dano","Encolher e socar":"some de vista: 50% de chance de o próximo golpe contra ele errar","Salto mortal":"acrobacia: 35% de chance de o próximo golpe contra ela errar (não repete seguido)",
 "Olhar de penitência":"soma metade do dano que o rival acabou de causar",
 "Rasante alado":"50% de chance: o rival fica enfraquecido",
 "Liberação de vibranium":"soma toda a energia guardada nas asas",
@@ -73,7 +74,7 @@ const EXTRA={
 "Olhar da Vingança":"+10 de dano por cada nocaute que o rival fez"};
 const CERTEIRO=["Ataque do Redwing","Alvo na mosca","Faro de caçador","Tiro certeiro","Rajada ricochete"],PERFURA=["Fúria do sobrevivente","Investida do Rino","Garras de adamantium","Joia do Poder","Gigante"];
 const DRENA={"Escudo da rainha":1,"Descarga paralisante":1,"Roubo de tecnologia":1,"Exército de drones":1,"Relâmpago":1,"Ferrão da Viúva":1,"Exército de formigas":1,"Canção de ninar":2};
-const opcoesTurno=(h,st,en)=>golpesDe(h).map(k=>{const c=custo(h,k[0]);return{nome:k[0],custo:c,motivo:semAsgard(k[0])||(k[0]===ESTALO&&st.estalou?"já usado":k[0]==="Contragolpe aranha"&&!st.recebido?"só depois de levar dano":CONTROLE.includes(k[0])&&st.ultima===k[0]?"não pode repetir agora":c>en?`falta energia (⚡${c})`:"")}});
+const opcoesTurno=(h,st,en)=>golpesDe(h).map(k=>{const c=custo(h,k[0]);return{nome:k[0],custo:c,motivo:semAsgard(k[0])||(k[0]===ESTALO&&st.estalou?"já usado":k[0]==="Contragolpe aranha"&&!st.recebido?"só depois de levar dano":semRepetir(k[0])&&st.ultima===k[0]?"não pode repetir agora":c>en?`falta energia (⚡${c})`:"")}});
 function usar(st,n){for(const x in st.recarga)st.recarga[x]--;if(n){st.recarga[n]=RECARGA[n]||0}st.ultima=n||""}
 const opcoes=(h,st)=>{
  const l=golpesDe(h).map(k=>({nome:k[0],motivo:semAsgard(k[0])||(k[0]===ESTALO&&st.estalou?"já usado":st.recarga[k[0]]>0?`⏳ recarga: ${st.recarga[k[0]]}`:k[0]==="Contragolpe aranha"&&!st.recebido?"só depois de levar dano":st.ultima===k[0]&&st.seguidas>=limite(k[0])?"não pode repetir agora":"")}));
@@ -200,7 +201,7 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
      foto(`<b>${h[a].n}</b> usou <b>${k[0]}</b>, mas o golpe voltou contra ele: <b>${dano} de dano</b>.${cura}`,{golpe:"Golpe devolvido",de:d,dano});
     }else{
      const perf=PERFURA.includes(k[0]),certo=CERTEIRO.includes(k[0]);
-     if(rival.esquiva&&dano&&!certo){rival.esquiva=false;if(Math.random()<.5){dano=0;r.errou=true;r.notas.push(`${h[d].n} esquivou`)}}
+     if(rival.esquiva&&dano&&!certo){const chance=rival.esquiva;rival.esquiva=false;if(Math.random()<chance){dano=0;r.errou=true;r.notas.push(`${h[d].n} esquivou`)}}
      if(!perf&&rival.escudo&&dano){dano=Math.round(dano/2);rival.escudo=false;r.notas.push("bloqueado pela metade")}
      if(!perf&&pas(h[d])==="Capitã Carter"&&dano&&Math.random()<.2){dano=Math.round(dano/2);r.notas.push("o escudo de Carter bloqueou metade")}
      if(!perf&&rival.herdado&&dano&&Math.random()<.2){dano=Math.round(dano/2);r.notas.push("o escudo herdado bloqueou metade")}
@@ -222,7 +223,7 @@ function resolver(h,hp,est,a,k,r,cura,foto,energia){
       if(n==="Arremesso de escudo"&&Math.random()<.5){eu.escudo=true;r.notas.push("o escudo voltou")}
       const div={"Runa devoradora":3,"Mordida":3,"Empatia":2,"Restaurar matéria":2,"Devorar estrela":2}[n];
       if(div){const c=Math.min(vidaMax(h[a])-hp[a],Math.round(dano/div));if(c>0){hp[a]+=c;r.notas.push(`+${c} de vida`)}}
-      if(n==="Encolher e socar"||n==="Salto mortal"||["Corrida em círculos"].includes(n))eu.esquiva=true;
+      if(n==="Encolher e socar"||n==="Salto mortal"||["Corrida em círculos"].includes(n))eu.esquiva=n==="Salto mortal"?.35:.5;
      }
      if(!r.errou){
       if(k[0]==="Fogo infernal")rival.fogo=3;
@@ -438,6 +439,7 @@ function escolhaBot(){
   return{n:a.nome,c:a.custo||0,v:base+(CONTROLE.includes(a.nome)?14:0)+(av&&EXTRA[a.nome]?5:0)}});
  if(av&&e.energia<6&&e.ataques.some(x=>x.nome===ESTALO&&x.motivo!=="já usado")&&Math.random()<.4)return"@concentrar";
  /* às vezes guarda energia para o golpe grande */
+ if(!l.length)return"@concentrar";
  if(av&&l.every(x=>x.c===0)&&e.energia<4&&Math.random()<.2)return"@concentrar";
  return melhor(l).n;
 }

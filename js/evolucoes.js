@@ -8,15 +8,15 @@ const ESTALO="Estalar de dedos",SEXTETO=["Doutor Octopus","Abutre","Electro","Ho
 const EVOLUCOES={
  "Homem-Aranha":{n:"Aranha de Ferro",tema:"aranha",s:[9,9,8,9,8,8],quando:"2 nocautes, ou 1 em alguém do Sexteto Sinistro",pronto:c=>c.kos>=2||c.sexteto>0,golpes:[
   ["Garras de ferro",9,"os quatro braços mecânicos estocam ao mesmo tempo",{"Doutor Octopus":8},0,0,"ferro","#ffc93d"],
-  ["Teia de impacto",11,"a cápsula estoura e às vezes enfraquece o rival",{"Rhino":8,"Homem-Areia":8},3,6,"impacto2","#e8f4ff"],
+  ["Teia de impacto",11,"a cápsula estoura e 50% de chance de enfraquecer o rival",{"Rhino":8,"Homem-Areia":8},3,6,"impacto2","#e8f4ff"],
   ["Enxame nanotec",16,"a armadura se desfaz num enxame que atravessa qualquer defesa",{"Venom":8},5,0,"nanotec","#ff4d4d"]]},
  "Jean Grey":{n:"Fênix Negra",tema:"negra",s:[4,7,5,8,5,10],piso:.35,bonus:0,quando:"ficar com menos de 30% de vida",pronto:c=>c.hp<c.max*.3,golpes:[
   ["Chama sombria",7,"uma língua de fogo cósmico",{},0,0,"sombria","#ff4a6a"],
   ["Devorar estrela",8,"consome a energia do rival e recupera metade do dano em vida",{"Magneto":6},3,6,"devorar","#ff9a3d"],
-  ["Supernova da Fênix",15,"o fogo consome tudo e às vezes queima",{"Magneto":6},6,4,"supernova","#ff5a1a"]]},
+  ["Supernova da Fênix",15,"o fogo consome tudo e 50% de chance de queimar",{"Magneto":6},6,4,"supernova","#ff5a1a"]]},
  "Thor":{n:"Rei Thor",tema:"rei",s:[10,8,10,7,9,10],quando:"vencer 2 duelos",pronto:c=>c.kos>=2,golpes:[
   ["Gungnir",9,"a lança de Odin nunca erra",{},0,0,"gungnir","#ffe27a"],
-  ["Bênção de Odin",11,"golpeia com a Força Odin e às vezes se protege",{},3,6,"odin","#ffd23d"],
+  ["Bênção de Odin",11,"golpeia com a Força Odin e 50% de chance de se proteger",{},3,6,"odin","#ffd23d"],
   ["Tempestade do Rei",17,"todos os relâmpagos de Asgard caem de uma vez",{},6,0,"reinado","#9fd8ff"]]},
  "Thanos":{n:"Thanos com a Manopla",tema:"manopla",s:[10,5,9,9,8,9],piso:.45,bonus:0,energia:0,quando:"sobreviver 8 turnos em campo",pronto:c=>c.turnos>=8,golpes:null},
  "Capitão América":{n:"Capitão Digno",tema:"digno",s:[7,6,8,8,10,6],quando:"estar em campo com 2 aliados caídos",pronto:c=>c.caidos>=2,golpes:[
@@ -26,21 +26,21 @@ const EVOLUCOES={
  "Falcão":{n:SAM,tema:"sam",rar:"epico",nova:1,s:[7,8,7,8,9,6],quando:"o Capitão América ou a Capitã Carter do seu time cair",pronto:c=>c.capCaiu,
   passiva:["Asas de vibranium","guarda metade do dano dos golpes que recebe (até 40) para soltar na Liberação de vibranium"],golpes:[
   ["Escudo ricochete",9,"o escudo quica e volta para a mão",{},0,0,"escudosam","#cfe3ff"],
-  ["Rasante alado",11,"corta o rival com as asas e às vezes enfraquece",{"Abutre":8},3,5,"rasante","#ff5a5a"],
+  ["Rasante alado",11,"corta o rival com as asas e 50% de chance de enfraquecer",{"Abutre":8},3,5,"rasante","#ff5a5a"],
   [LIBERA,13,"as asas soltam de uma vez toda a energia guardada",{},5,0,"liberacao","#b06bff"]]},
  "Homem de Ferro":{n:"Homem de Ferro das Joias",tema:"joias",nova:1,s:[9,7,8,10,6,10],quando:"encarar o Thanos com menos de 50% de vida",pronto:c=>c.rival==="Thanos"&&c.hp<c.max*.5,golpes:null,
   extra:[JOIAS,0,"uma vez: 70% de chance de nocautear o rival na hora. O Tony cai junto, acertando ou não",{}]},
  "Venom":{n:REI_PRETO,tema:"preto",nova:1,s:[10,7,9,6,8,9],quando:"encarar um grandão (Hulk, Thanos, Thor, Rhino, Homem-Areia ou Ossos Cruzados)",pronto:c=>GRANDES.includes(c.rival),golpes:[
-  ["Garras do abismo",9,"garras de simbionte que às vezes enfraquecem",{},0,0,"abismo","#c9c9ff"],
+  ["Garras do abismo",9,"garras de simbionte com 25% de chance de enfraquecer",{},0,0,"abismo","#c9c9ff"],
   [PARASITA,8,"gruda um simbionte no rival, que drena a vida dele",{},3,6,"parasita","#8b5cff"],
   ["Exército de Klyntar",16,"a escuridão viva engole o campo inteiro",{"Thor":8,"Hulk":8},5,0,"klyntar","#d8d8ff"]]},
  "Rocket":{n:"Rocket e Groot",tema:"groot",rar:"epico",nova:1,piso:1,s:[8,3,10,5,7,6],quando:"Rocket chega a 50% de vida e sobrevive mais 3 rodadas em campo",pronto:c=>c.groot===0,golpes:[
   ["Galhos e chumbo",9,"o Groot segura e o Rocket atira",{},0,0,"galhos","#9fdc6a"],
-  ["Arremesso de guaxinim",11,"o Groot joga o Rocket, que desce atirando e às vezes enfraquece",{},3,5,"guaxinim","#ffb23d"],
-  ["Nós somos Groot",14,"raízes cercam o rival e o canhão faz o resto; às vezes prende",{"Thanos":8},5,0,"nossomos","#b8ff7a"]]},
+  ["Arremesso de guaxinim",11,"o Groot joga o Rocket, que desce atirando e 50% de chance de enfraquecer",{},3,5,"guaxinim","#ffb23d"],
+  ["Nós somos Groot",14,"raízes cercam o rival e o canhão faz o resto; 50% de chance de prender",{"Thanos":8},5,0,"nossomos","#b8ff7a"]]},
  "Motoqueiro Fantasma":{n:"Espírito da Vingança",tema:"vinganca",nova:1,s:[10,7,9,5,7,10],quando:"ser o último vivo do time",pronto:c=>c.ultimo,golpes:[
   ["Correntes da condenação",9,"correntes em chamas cercam o rival",{},0,0,"condenacao","#ff8a2a"],
-  ["Moto do inferno",11,"atropela deixando fogo e às vezes queima",{},3,5,"motoinferno","#ff5a1a"],
+  ["Moto do inferno",11,"atropela deixando fogo e 50% de chance de queimar",{},3,5,"motoinferno","#ff5a1a"],
   [OLHAR,13,"+10 de dano por cada nocaute que o rival já fez",{},5,0,"olharvinganca","#ffd23d"]]},
 };
 const EVO_DE={},EVO_NOMES=[];

@@ -279,14 +279,20 @@ const IMPACTO={tiros:"soco",rifle:"soco",duplofeixe:"explosao",optica:"explosao"
  magia:"magia",nova:"explosao",destino:"eletrico",caos:"magia",fenix:"explosao",meteoro:"explosao",asgard:"explosao",esmagar:"explosao",granada:"explosao",bomba:"explosao",misseis:"explosao"};
 let PENDENTES=[];
 /* golpes que ocupam a tela e duram mais */
+const GIRAM=["misseis","tentaculos","investida","tiros"];
 const CENAS=["fenix","joia","colapso","espelho","cosmico","esmagar"],DUR_CENA=1900;
-function efeito({golpe,de,dano,rel}){
+function efeito({golpe,de,dano,rel,para}){
+ /* no 1x1 o alvo é o outro; na arena vem informado */
+ const outro=para??1-de;
  const cards=document.querySelectorAll(".lutador");if(cards.length<2)return 0;
  PENDENTES.forEach(clearTimeout);PENDENTES=[];
  const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const mira=MIRA_ARTE.includes(FX[golpe]?.[0]),caixa=el=>el.querySelector(".quadro")||el;
  const centro=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
- const A=centro(caixa(cards[de])),B=centro(caixa(cards[1-de])),alvo=cards[1-de];
+ const A0=centro(caixa(cards[de])),B=centro(caixa(cards[outro])),alvo=cards[outro];
+ /* Arena livre: o golpe pode vir de qualquer lado. Os efeitos que espalham na vertical são desenhados "deitados" e girados até a origem */
+ let A=A0,giro=0;
+ if(G?.livre&&GIRAM.includes(FX[golpe]?.[0])){const s=Math.sign(B[0]-A0[0])||1;A=[B[0]-s*Math.hypot(B[0]-A0[0],B[1]-A0[1]),B[1]];giro=Math.atan2(A0[1]-B[1],A0[0]-B[0])-(s>0?Math.PI:0)}
  document.querySelectorAll(".fx").forEach(n=>n.remove());
  const num=document.createElement("div");if(dano===null)num.hidden=true;const epico=EPICAS.includes(golpe)||CENAS.includes(FX[golpe]?.[0]);num.className=epico?"fx dano epico":"fx dano";num.textContent=dano?"-"+dano:"Errou!";
  if(dano&&rel){const s=document.createElement("span");s.className=rel>0?"mais":"menos";s.textContent=rel>0?" ▲":" ▼";s.setAttribute("aria-label",rel>0?"dano aumentado":"dano reduzido");num.append(s)}
@@ -327,6 +333,7 @@ function efeito({golpe,de,dano,rel}){
   const t=Math.max(0,Math.min(1,(agora-ini)/dur)),ida=Math.min(1,t*2);
   x.clearRect(0,0,W,H);x.globalAlpha=t<.7?1:(1-t)/.3;
   x.strokeStyle=x.fillStyle=x.shadowColor=cor;x.shadowBlur=18;x.lineWidth=4;x.lineCap="round";
+  x.save();if(giro){x.translate(...B);x.rotate(giro);x.translate(-B[0],-B[1])}
   if(NOVOS[tipo])NOVOS[tipo]({x,t,ida,A,B,W,H,larg,alt,linha:mira?contornar(x,linha):linha,circ:mira?contornar(x,circ):circ,entre,estouro,seta});
   else if(tipo==="raio"){
    if(t<.2){x.globalAlpha=.35*(1-t/.2);x.fillRect(0,0,W,H);x.globalAlpha=1}
@@ -364,7 +371,11 @@ function efeito({golpe,de,dano,rel}){
   else if(tipo==="neve"){x.font="26px serif";x.textAlign="center";for(let i=0;i<18;i++)x.fillText("❄",B[0]+Math.sin(i*2.7+t*4)*larg*.5,B[1]-alt*.5+((t+i*.13)%1)*alt);if(t>.4){x.lineWidth=5;x.strokeRect(B[0]-larg/2,B[1]-alt/2,larg,alt)}}
   else if(tipo==="optica"){const o=[A[0],A[1]-alt*.25],f=[o[0]+(B[0]-o[0])*ida,o[1]+(B[1]-o[1])*ida];x.lineWidth=18*(1-t)+4;linha([o,f]);x.strokeStyle="#fff";x.lineWidth=4;linha([o,f]);if(ida===1)estouro(B,22+t*30)}
   else if(tipo==="ricochete"){ /* quica no alto, no canto e volta por trás */
-   const R=cards[0].parentElement.getBoundingClientRect(),P=[A,[R.left+R.width/2,R.top-40],[B[0]>A[0]?R.right-4:R.left+4,B[1]-alt*.1],[B[0],R.bottom-6],B],u=Math.min(1,t*1.4)*(P.length-1),n=Math.min(P.length-2,u|0),r=u-n;
+   const R=cards[0].parentElement.getBoundingClientRect();let P=[A,[R.left+R.width/2,R.top-40],[B[0]>A[0]?R.right-4:R.left+4,B[1]-alt*.1],[B[0],R.bottom-6],B];
+   if(G?.livre){ /* na arena: bate numa parede do lado, passa do alvo e volta nas costas dele */
+    const d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,v=[(B[0]-A[0])/d,(B[1]-A[1])/d],l=A[0]+B[0]>W?-1:1,n=[-v[1]*l,v[0]*l],dentro=p=>[Math.max(8,Math.min(W-8,p[0])),Math.max(8,Math.min(H-8,p[1]))];
+    P=[A,dentro([(A[0]+B[0])/2+n[0]*150,(A[1]+B[1])/2+n[1]*150]),dentro([B[0]+v[0]*alt*.7,B[1]+v[1]*alt*.7]),B]}
+   const u=Math.min(1,t*1.4)*(P.length-1),n=Math.min(P.length-2,u|0),r=u-n;
    const q=[P[n][0]+(P[n+1][0]-P[n][0])*r,P[n][1]+(P[n+1][1]-P[n][1])*r];linha([...P.slice(0,n+1),q]);for(let i=1;i<=n;i++)estouro(P[i],16)}
   else if(tipo==="duplofeixe"){for(const d of[-22,22]){x.lineWidth=7;linha([[A[0]+d,A[1]],[A[0]+d+(B[0]-A[0])*ida,A[1]+(B[1]-A[1])*ida]])}if(ida===1)circ(B,(t-.5)*120)}
   else if(tipo==="orbe"){const u=Math.min(1,t*1.5),q=entre(u);x.beginPath();x.arc(...q,8+u*20,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(...q,4+u*9,0,7);x.fill();if(t>.66)for(let i=0;i<2;i++)circ(B,(t-.66)*(260+i*140))}
@@ -400,9 +411,10 @@ function efeito({golpe,de,dano,rel}){
   else if(tipo==="corte"){const u=Math.min(1,t*4),w=larg*.6,h=alt*.45;x.lineWidth=12*(1-t)+2;linha([[B[0]-w,B[1]+h],[B[0]-w+2*w*u,B[1]+h-2*h*u]]);if(t>.3){const d=(t-.3)*50;x.lineWidth=2;linha([[B[0]-w-d,B[1]+h-d],[B[0]+w-d,B[1]-h-d]]);linha([[B[0]-w+d,B[1]+h+d],[B[0]+w+d,B[1]-h+d]])}}
   else if(tipo==="formigas"){x.shadowBlur=0;for(let i=0;i<34;i++){const u=Math.min(1,Math.max(0,t*2-i*.025)),q=entre(u),px=q[0]+Math.sin(i*3+u*8)*26+(u===1?Math.sin(i*9+t*30)*larg*.4:0),py=q[1]+Math.cos(i*4+u*7)*18+(u===1?Math.cos(i*7+t*26)*alt*.4:0);for(const d of[-6,0,6]){x.beginPath();x.arc(px+d,py,3.5,0,7);x.fill()}}}
   else{for(let i=0;i<10;i++){const g=i*Math.PI/5,a=15+t*30,b=30+t*70;linha([[B[0]+a*Math.cos(g),B[1]+a*Math.sin(g)],[B[0]+b*Math.cos(g),B[1]+b*Math.sin(g)]])}}
+  x.restore();
   if(t<1)requestAnimationFrame(quadro);else c.remove();
  }
  requestAnimationFrame(quadro);
- if(FISICOS.includes(golpe)){cards[de].style.zIndex=2;cards[de].animate([{transform:"none"},{transform:`translateX(${(B[0]-A[0])*.18}px)`},{transform:"none"}],{duration:350,delay:Math.max(0,hit-175)})}
+ if(FISICOS.includes(golpe)){cards[de].style.zIndex=2;cards[de].animate([{transform:"none"},{transform:G?.livre?`translate(${(B[0]-A[0])*.18}px,${(B[1]-A[1])*.18}px)`:`translateX(${(B[0]-A[0])*.18}px)`},{transform:"none"}],{duration:350,delay:Math.max(0,hit-175)})}
  return hit;
 }

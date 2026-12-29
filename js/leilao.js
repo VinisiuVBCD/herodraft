@@ -5,18 +5,22 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const base=h=>h.s.reduce((a,b)=>a+b)/6*10;
 /* o nome vai para o HTML e vem também do outro jogador: sem caracteres de marcação */
 const limpo=s=>String(s||"").replace(/[&"'`]/g,"").slice(0,48);
-const CORES_NOME={rainbow:"arco",arcoiris:"arco",fogo:"fogo",gelo:"gelo",ouro:"ouro",neon:"neon",venom:"venom",cosmico:"cosmico",sangue:"sangue"};
-const MOVE_NOME={onda:"onda",treme:"treme",pula:"pula",gira:"gira",glitch:"glitch",pisca:"pisca"};
-const ICONE_NOME={coroa:"👑",caveira:"💀",estrela:"⭐",raio:"⚡",coracao:"❤️",aranha:"🕷️"};
+const CORES_NOME={rainbow:"arco",arcoiris:"arco",fogo:"fogo",gelo:"gelo",ouro:"ouro",neon:"neon",venom:"venom",cosmico:"cosmico",sangue:"sangue",toxico:"toxico",sombra:"sombra",galaxia:"galaxia",prata:"prata",doce:"doce",matrix:"matrix"};
+const MOVE_NOME={onda:"onda",treme:"treme",pula:"pula",gira:"gira",glitch:"glitch",pisca:"pisca",zoom:"zoom",balanco:"balanco",escreve:"escreve",some:"some",cambalhota:"cambalhota"};
+const ICONE_NOME={coroa:"👑",caveira:"💀",estrela:"⭐",raio:"⚡",coracao:"❤️",aranha:"🕷️",diamante:"💎",trofeu:"🏆",alien:"👽",robo:"🤖",lobo:"🐺",dragao:"🐉"};
+const FONTE_NOME={runas:"runas",gotica:"gotica",medieval:"medieval",quadrinho:"quadrinho",pixel:"pixel",cursiva:"cursiva",terror:"terror",tech:"tech",grafite:"grafite",classica:"classica",maquina:"maquina"};
+/* as runas trocam as letras pelas do Futhark, como na carta do Thor */
+const RUNAS={a:"ᚨ",b:"ᛒ",c:"ᚲ",d:"ᛞ",e:"ᛖ",f:"ᚠ",g:"ᚷ",h:"ᚺ",i:"ᛁ",j:"ᛃ",k:"ᚲ",l:"ᛚ",m:"ᛗ",n:"ᚾ",o:"ᛟ",p:"ᛈ",q:"ᚲ",r:"ᚱ",s:"ᛊ",t:"ᛏ",u:"ᚢ",v:"ᚹ",w:"ᚹ",x:"ᛉ",y:"ᛇ",z:"ᛉ"};
 /* devolve o nome pronto para a tela; só sai texto sem marcação e classes da lista */
 function enfeitar(cru){
  const cods=[...String(cru||"").matchAll(/<([^<>]*)>/g)].map(m=>m[1].trim().toLowerCase().normalize("NFD").replace(/[^a-z]/g,""));
  const texto=limpo(cru).replace(/<[^<>]*>?/g,"").replace(/>/g,"").trim().slice(0,14);
  if(!texto)return "";
- const de=t=>cods.map(c=>Object.hasOwn(t,c)?t[c]:"").filter(Boolean),cor=de(CORES_NOME)[0],mov=de(MOVE_NOME)[0],ic=de(ICONE_NOME)[0]||"";
- if(!cor&&!mov)return ic+texto;
- const letras=Array.from(texto).map((l,i)=>`<i style="--i:${i}"><u>${l}</u></i>`).join("");
- return `${ic}<span class="nm ${cor?"c-"+cor:""} ${mov?"m-"+mov:""}" role="img" aria-label="${texto}">${letras}</span>`;
+ const de=t=>cods.map(c=>Object.hasOwn(t,c)?t[c]:"").filter(Boolean),cor=de(CORES_NOME)[0],mov=de(MOVE_NOME)[0],ic=de(ICONE_NOME)[0]||"",fonte=de(FONTE_NOME)[0];
+ if(!cor&&!mov&&!fonte)return ic+texto;
+ const visto=fonte==="runas"?Array.from(texto,l=>RUNAS[l.normalize("NFD")[0].toLowerCase()]||l).join(""):texto;
+ const letras=Array.from(visto).map((l,i)=>`<i style="--i:${i}"><u>${l}</u></i>`).join("");
+ return `${ic}<span class="nm ${cor?"c-"+cor:""} ${mov?"m-"+mov:""} ${fonte?"t-"+fonte:""}" role="img" aria-label="${texto}">${letras}</span>`;
 }
 let MEU_NOME="";try{MEU_NOME=limpo(localStorage.getItem("leilao-nome"))}catch{}
 const campoNome=()=>`<p><label for="meunome"><b>Seu nome</b></label><br><input id="meunome" maxlength="48" autocomplete="nickname" placeholder="como quer aparecer" value="${MEU_NOME}"></p>`;
@@ -28,11 +32,12 @@ function nome(i){
 
 function menu(){
  fundo("");document.getElementById("info")?.remove();
- clearTimeout(timer);sair();
+ clearTimeout(timer);sair();sairArena();
  app.innerHTML=`<div class="card" style="width:100%"><h2>Como vai jogar?</h2>
  ${campoNome()}
  <p>Depois do leilão vem a batalha em turnos: cada ataque é uma das 3 habilidades, sorteada. Quem vence o duelo continua com a vida que sobrou. A <b>arena</b> é sorteada.</p>
  ${seletor()}<p><b>Jogar</b></p><div class="row"><button class="go" data-a="bot">Contra o bot</button><button data-a="duo">2 no mesmo aparelho</button><button data-a="online">Jogar online</button><button data-a="galeria">Galeria</button><button data-a="fotos">Imagens das cartas</button></div></div>
+ <div class="card" style="width:100%"><h3>Arena livre <span class="mut">3 ou 4 jogadores</span></h3><p class="mut">Todos contra todos, com 3 personagens cada.</p><button class="go" data-a="ar-menu">Entrar na arena</button></div>
  <div class="card" style="width:100%;border-style:dashed"><h3>Modo de teste</h3><p class="mut">Contra o bot e sem leilão: 10 heróis sorteados, 5 para cada. Usa a batalha escolhida acima.</p><button data-a="teste">Testar</button></div>`;
 }
 function novo(bot){

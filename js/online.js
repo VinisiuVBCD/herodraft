@@ -2,7 +2,7 @@
 let NET=null,MODO="auto",EVOLUI="sim";
 const grupo=(titulo,acao,atual,ops)=>`<p><b>${titulo}</b></p><div class="row">${ops.map(([v,t])=>`<button data-a="${acao}" data-v="${v}" class="${atual===v?"go":""}" aria-pressed="${atual===v}">${t}</button>`).join("")}</div>`;
 const seletor=()=>grupo("Batalha","modo",MODO,[["auto","Automática"],["turno","Por turnos"]])+'<p class="mut">Por turnos: os dois escolhem ao mesmo tempo. Age primeiro quem tiver prioridade; sem ela, o mais rápido.</p>'+grupo("Evoluções","evolui",EVOLUI,[["sim","Ligadas"],["nao","Desligadas"]])+'<p class="mut">Só na batalha por turnos. Uma evolução por time.</p>';
-const PREFIXO="leilao-herois-",VERSAO=33;
+const PREFIXO="leilao-herois-",VERSAO=35;
 const EU=()=>NET.host?0:1;
 const carregarPeer=()=>new Promise((ok,erro)=>{if(window.Peer)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js";s.onload=ok;s.onerror=erro;document.head.append(s)});
 function sair(){const n=NET;NET=null;try{n?.peer?.destroy()}catch{}}

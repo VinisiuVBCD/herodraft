@@ -80,6 +80,7 @@ function pedirNome(){
 app.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b||b.disabled)return;
  const {a,v,p}=b.dataset;
+ if(a?.startsWith("ar-"))return cliqueArena(a,v,b);
  if(a==="modo"||a==="evolui"){if(a==="modo")MODO=v;else EVOLUI=v;app.querySelectorAll(`[data-a="${a}"]`).forEach(x=>{x.className=x.dataset.v===v?"go":"";x.setAttribute("aria-pressed",x.dataset.v===v)});return}
  if(a==="info")return explicar(b.dataset.t,v);
  if(a==="troca"){TROCA=!TROCA;return render()}
@@ -111,4 +112,4 @@ app.addEventListener("click",e=>{
  else if(a==="pular"){clearTimeout(timer);G.k=G.ev.length;render()}
  else menu();
 });
-if(location.hash.startsWith("#sala-"))telaOnline();else menu();
+if(location.hash.startsWith("#sala-"))telaOnline();else if(location.hash.startsWith("#arena-"))telaArena();else menu();

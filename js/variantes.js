@@ -1,13 +1,13 @@
 /* ===== VARIANTES NOVAS (v27). Golpe: [nome, força, texto, bônus, custo, penalidade, efeito, cor] ===== */
 const BRANCO="Visão Branco",DINASTIA="Wanda Dinastia M",COSMICO="Motoqueiro Cósmico",MILES="Miles Morales";
 /* passivas anuladas pela Dinastia M: G.mudo[p] = rodadas que faltam para o time p */
-const calado=h=>!!G?.mudo&&[0,1].some(p=>G.mudo[p]>0&&G.time[p].some(x=>x.n===id(h)));
+const calado=h=>!!G?.mudo&&G.time.some((t,p)=>G.mudo[p]>0&&t.some(x=>x.n===id(h)));
 /* nome que vale para as passivas */
 const pas=h=>calado(h)?"":id(h);
 const NOVAS={
  [BRANCO]:{de:"Visão",tema:"branco",rar:"epico",s:[7,6,8,10,6,8],simbolo:"◈",passiva:["Adaptação","ao entrar em campo, muda para um tipo com vantagem sobre o rival (vale a partir do turno dele)"],golpes:[
   ["Feixe branco",7,"um raio frio e preciso",{},0,0,"feixe","#eef6ff"],
-  ["Análise tática",9,"calcula o ponto fraco e às vezes enfraquece o rival",{"Visão":6},3,5,"analise","#8fe9ff"],
+  ["Análise tática",9,"calcula o ponto fraco e 50% de chance de enfraquecer o rival",{"Visão":6},3,5,"analise","#8fe9ff"],
   ["Protocolo de eliminação",13,"atravessa o rival com densidade variável",{"Ultron":8},5,0,"protocolo","#8fe9ff"]]},
  "Ronin":{de:"Gavião Arqueiro",tema:"ronin",rar:"raro",s:[4,8,4,7,10,2],simbolo:"⚔",golpes:[
   ["Lâmina do Ronin",7,"um corte seco de katana",{},0,0,"katana1","#ff5a5a"],
@@ -15,15 +15,15 @@ const NOVAS={
   ["Dança das lâminas",13,"uma sequência de cortes sem piedade",{"Mercenário":8},5,0,"danca","#ff3355"]]},
  [DINASTIA]:{de:"Feiticeira Escarlate",tema:"dinastia",rar:"lend",s:[3,5,4,8,4,10],simbolo:"♕",passiva:["Chega de mutantes","ao cair, apaga a passiva de todos os rivais por 10 rodadas"],golpes:[
   ["Hex",7,"um feitiço de probabilidade",{},0,0,"hex","#ff4a8d"],
-  ["Realidade alterada",9,"reescreve o que o rival vê e às vezes confunde",{"Magneto":6},3,5,"realidade","#ff2a6d"],
+  ["Realidade alterada",9,"reescreve o que o rival vê e 50% de chance de confundir",{"Magneto":6},3,5,"realidade","#ff2a6d"],
   ["Reescrever o mundo",14,"o mundo inteiro muda em volta do rival",{"Doutor Estranho":8},6,0,"mundo","#ff1f4f"]]},
  [COSMICO]:{de:"Justiceiro",tema:"cosmico",rar:"epico",s:[7,7,7,6,9,8],simbolo:"☠",passiva:["Sem saída","enquanto está em campo, o rival não pode trocar"],golpes:[
   ["Corrente cósmica",6,"chicoteia com uma corrente feita de estrelas",{},0,0,"corrente","#59e1ff"],
-  ["Moto estelar",7,"atropela deixando um rastro de fogo azul e às vezes queima",{},3,5,"moto","#3fa9ff"],
+  ["Moto estelar",7,"atropela deixando um rastro de fogo azul e 50% de chance de queimar",{},3,5,"moto","#3fa9ff"],
   ["Julgamento cósmico",11,"a penitência do universo cai sobre o rival",{"Thanos":8},5,0,"julgamento","#8ff0ff"]]},
  [MILES]:{de:"Homem-Aranha",tema:"miles",rar:"epico",s:[7,8,6,7,7,7],simbolo:"🕷",passiva:["Camuflagem","ao entrar em campo fica invisível: o próximo golpe contra ele erra"],golpes:[
   ["Disparo de teia",4,"um tiro rápido de teia",{},0,0,"disparo","#ffffff"],
-  ["Choque venom",5,"descarga bioelétrica que às vezes paralisa",{"Venom":6},3,8,"venom1","#ffe23d"],
+  ["Choque venom",5,"descarga bioelétrica que 50% de chance de paralisar",{"Venom":6},3,8,"venom1","#ffe23d"],
   ["Mega choque venom",8,"solta toda a bioeletricidade de uma vez",{"Rhino":8},5,0,"venom2","#ff2a2a"]]},
 };
 for(const [n,v] of Object.entries(NOVAS)){

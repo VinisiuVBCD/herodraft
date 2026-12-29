@@ -1,0 +1,22 @@
+/* ===== Arena livre ===== */
+:root{--ar0:#0b6e99;--ar1:#b0285f;--ar2:#2e8b3d;--ar3:#b5760a}
+.artag{margin-right:10px!important;display:inline-block;border-left:5px solid var(--j);padding-left:6px;font-weight:700;font-size:.85rem;margin:2px 0}
+.lutador.jog0{border-top:5px solid var(--ar0)}.lutador.jog1{border-top:5px solid var(--ar1)}.lutador.jog2{border-top:5px solid var(--ar2)}.lutador.jog3{border-top:5px solid var(--ar3)}
+.lutador.fora{opacity:.45;filter:grayscale(1)}
+.escolha.jog{border-top:5px solid var(--j)}
+.pacote{display:flex;flex-direction:column;gap:14px;width:100%}.pacote .tcg{width:100%}.pacote details{text-align:left;font-size:.85rem;margin:6px 0}.pacote .arte{max-width:180px;margin-inline:auto}
+input.codigoarena{font:700 1.4rem Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;width:9em;max-width:100%;padding:6px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+/* losango de cartas: os lados ficam no meio da altura, entre quem está em cima e embaixo */
+.losango{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;width:100%;align-items:center}
+.losango .lutador{padding:5px;font-size:.72rem;text-align:center}
+.losango .lutador>b{display:block;font-size:.8rem;line-height:1.15}
+.losango .artag{margin-right:0!important;font-size:.72rem;max-width:100%;overflow-wrap:anywhere}
+.losango .quadro{width:calc(100% - 6px);max-width:104px}
+.losango .vida{height:9px;margin:4px 0 2px}
+.losango .marcas{min-height:0}
+.losango .passiva{font-size:.65rem;padding:1px 5px;max-width:100%}
+.losango .rar{font-size:.58rem;margin-inline:auto}
+.losango .l-baixo{grid-area:2/2}
+.losango.n4 .l-cima{grid-area:1/2}.losango.n4 .l-esq{grid-area:1/1/span 2}.losango.n4 .l-dir{grid-area:1/3/span 2}
+.losango.n3 .l-esq{grid-area:1/1}.losango.n3 .l-dir{grid-area:1/3}
+.palco+.losango{margin-top:-6px}
